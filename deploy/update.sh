@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Taklifnoma saytini yangilash (Ubuntu, /opt/taklifnoma). Ishga tushirish:
+#   bash /opt/taklifnoma/deploy/update.sh
+# Nima qiladi: git pull → matn.js tekshiruvi → index.html va matn.js ni /var/www/taklifnoma ga ko'chirish → tekshiruv.
+# pm2, baza va boshqa saytlarga tegmaydi. Xato bo'lsa shu joyda to'xtaydi.
+set -euo pipefail
+
+ROOT=/opt/taklifnoma
+WEB_ROOT=/var/www/taklifnoma
+DOMAIN=taklifnoma.uydashop.uz
+
+ok()   { printf '\033[32m✔ %s\033[0m\n' "$*"; }
+warn() { printf '\033[33m⚠ %s\033[0m\n' "$*"; }
+step() { printf '\n\033[1m== %s ==\033[0m\n' "$*"; }
+
+cd "$ROOT"
+
+step "1/3 Kod (git pull)"
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  warn "Serverda o'zgartirilgan fayllar bor (git status). Matnni serverda emas, kompyuterda o'zgartirib push qiling:"
+  git status --short --untracked-files=no
+  exit 1
+fi
+before=$(git rev-parse --short HEAD)
+git pull --ff-only
+after=$(git rev-parse --short HEAD)
+ok "$before → $after"
+git log --oneline "$before..$after" | head -20 || true
+
+step "2/3 matn.js tekshiruvi"
+# Qo'shtirnoq yoki vergul tushib qolsa sayt tepasida xato chiqadi: shuning uchun nashrdan oldin tekshiriladi
+if command -v node >/dev/null 2>&1; then
+  if node -e "global.window={};require('$ROOT/matn.js');if(!window.MATN)process.exit(1)" 2>/tmp/matn_err; then
+    ok "matn.js to'g'ri"
+  else
+    warn "matn.js da xato bor, sayt yangilanmadi:"; cat /tmp/matn_err; exit 1
+  fi
+else
+  warn "node topilmadi: matn.js tekshirilmadi"
+fi
+
+step "3/3 Nashr ($WEB_ROOT)"
+[ -d "$WEB_ROOT" ] || { warn "$WEB_ROOT yo'q: DEPLOY.md, 4-qadam"; exit 1; }
+sudo rsync -a --delete --include='index.html' --include='matn.js' --exclude='*' "$ROOT/" "$WEB_ROOT/"
+ok "index.html va matn.js $WEB_ROOT ga ko'chirildi"
+
+NGINX_SRC=$ROOT/deploy/nginx/$DOMAIN.conf
+NGINX_DST=/etc/nginx/sites-available/$DOMAIN.conf
+if [ -f "$NGINX_DST" ] && ! diff -q "$NGINX_SRC" "$NGINX_DST" >/dev/null; then
+  warn "nginx konfiguratsiyasi repodagidan farq qiladi. Ko'rish: diff $NGINX_SRC $NGINX_DST"
+fi
+
+step "Tekshiruv"
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H "Host: $DOMAIN" http://192.168.52.50:8090/ || true)
+[ "$code" = 200 ] && ok "nginx (ichki) javob beryapti" || warn "nginx ichki javobi: $code → sudo nginx -t; sudo tail -n 30 /var/log/nginx/error.log"
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://$DOMAIN/" || true)
+[ "$code" = 200 ] && ok "https://$DOMAIN ochilyapti" || warn "https://$DOMAIN javobi: $code (NPM Proxy Host va SSL: DEPLOY.md, 5-qadam)"
+printf '\nTayyor.\n'
