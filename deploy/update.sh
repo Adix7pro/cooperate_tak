@@ -41,7 +41,7 @@ fi
 
 step "3/3 Nashr ($WEB_ROOT)"
 [ -d "$WEB_ROOT" ] || { warn "$WEB_ROOT yo'q: DEPLOY.md, 4-qadam"; exit 1; }
-sudo rsync -a --delete --include='index.html' --include='matn.js' --exclude='*' "$ROOT/" "$WEB_ROOT/"
+sudo rsync -a --delete --include='index.html' --include='matn.js' --include='assets/' --include='assets/**' --exclude='*' "$ROOT/" "$WEB_ROOT/"
 ok "index.html va matn.js $WEB_ROOT ga ko'chirildi"
 
 NGINX_SRC=$ROOT/deploy/nginx/$DOMAIN.conf
