@@ -10,22 +10,20 @@ Internet → router → Nginx Proxy Manager (192.168.52.202: HTTPS, Let's Encryp
 
 Sayt statik: Node, pm2, baza va build kerak emas. Kod `/opt/taklifnoma` da (git), nginx esa `/var/www/taklifnoma` dan beradi.
 
-> Subdomen nomi hamma joyda `taklifnoma.uydashop.uz`. Boshqa nom kerak bo'lsa, uni 3 joyda almashtiring:
-> `deploy/nginx/taklifnoma.uydashop.uz.conf` (fayl nomi va `server_name`), `deploy/update.sh` (`DOMAIN=`) va NPM'dagi Proxy Host.
+> Subdomen nomi hamma joyda `uydataklifnoma.uydashop.uz`. Boshqa nom kerak bo'lsa, uni 3 joyda almashtiring:
+> `deploy/nginx/uydataklifnoma.uydashop.uz.conf` (fayl nomi va `server_name`), `deploy/update.sh` (`DOMAIN=`) va NPM'dagi Proxy Host.
 
 ---
 
 ## 0-qadam. Kompyuterda: GitHubga yuklash
 
-GitHub'da `taklifnoma_korporativ` nomli **bo'sh** repozitoriya yarating (README qo'shmang), keyin PowerShell'da:
+Bajarilgan: kod `https://github.com/Adix7pro/cooperate_tak` da. Keyingi o'zgarishlarni yuborish:
 
 ```powershell
 cd D:\new_era\taklifnoma_korporativ
-git init -b main
 git add .
-git commit -m "Yangi yil korporativi taklifnoma sayti"
-git remote add origin https://github.com/FOYDALANUVCHI/taklifnoma_korporativ.git
-git push -u origin main
+git commit -m "Subdomen: uydataklifnoma.uydashop.uz"
+git push
 ```
 
 ## 1-qadam. DNS: subdomen yozuvi
@@ -34,12 +32,12 @@ Domen panelida (`uydashop.uz` qayerda ro'yxatdan o'tgan bo'lsa, o'sha yerda) yan
 
 | Turi | Nomi | Qiymati | TTL |
 |---|---|---|---|
-| A | `taklifnoma` | `app.uydashop.uz` qaragan tashqi IP | 300 |
+| A | `uydataklifnoma` | `app.uydashop.uz` qaragan tashqi IP | 300 |
 
 Tekshirish (5-30 daqiqadan keyin):
 
 ```powershell
-nslookup taklifnoma.uydashop.uz
+nslookup uydataklifnoma.uydashop.uz
 nslookup app.uydashop.uz
 ```
 
@@ -57,7 +55,7 @@ ssh FOYDALANUVCHI@192.168.52.50
 
 ```bash
 sudo mkdir -p /opt/taklifnoma && sudo chown $USER:$USER /opt/taklifnoma
-git clone https://github.com/FOYDALANUVCHI/taklifnoma_korporativ.git /opt/taklifnoma
+git clone https://github.com/Adix7pro/cooperate_tak.git /opt/taklifnoma
 ```
 
 **B) Repozitoriya yopiq (private) bo'lsa:** faqat o'qish huquqli deploy key.
@@ -79,7 +77,7 @@ Host github-taklifnoma
 EOF
 chmod 600 ~/.ssh/config
 sudo mkdir -p /opt/taklifnoma && sudo chown $USER:$USER /opt/taklifnoma
-git clone git@github-taklifnoma:FOYDALANUVCHI/taklifnoma_korporativ.git /opt/taklifnoma
+git clone git@github-taklifnoma:Adix7pro/cooperate_tak.git /opt/taklifnoma
 ```
 
 ## 4-qadam. nginx: saytni 8090-portga ulash va birinchi nashr
@@ -87,8 +85,8 @@ git clone git@github-taklifnoma:FOYDALANUVCHI/taklifnoma_korporativ.git /opt/tak
 ```bash
 cd /opt/taklifnoma
 sudo mkdir -p /var/www/taklifnoma
-sudo cp deploy/nginx/taklifnoma.uydashop.uz.conf /etc/nginx/sites-available/
-sudo ln -s /etc/nginx/sites-available/taklifnoma.uydashop.uz.conf /etc/nginx/sites-enabled/
+sudo cp deploy/nginx/uydataklifnoma.uydashop.uz.conf /etc/nginx/sites-available/
+sudo ln -s /etc/nginx/sites-available/uydataklifnoma.uydashop.uz.conf /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 bash deploy/update.sh
 ```
@@ -96,7 +94,7 @@ bash deploy/update.sh
 Ichki tekshiruv (200 chiqishi kerak):
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' -H "Host: taklifnoma.uydashop.uz" http://192.168.52.50:8090/
+curl -s -o /dev/null -w '%{http_code}\n' -H "Host: uydataklifnoma.uydashop.uz" http://192.168.52.50:8090/
 ```
 
 ## 5-qadam. Nginx Proxy Manager: subdomen va HTTPS
@@ -104,7 +102,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Host: taklifnoma.uydashop.uz" http:
 NPM paneli (`http://192.168.52.202:81`) → **Hosts → Proxy Hosts → Add Proxy Host**:
 
 **Details** yorlig'i:
-- Domain Names: `taklifnoma.uydashop.uz`
+- Domain Names: `uydataklifnoma.uydashop.uz`
 - Scheme: `http`
 - Forward Hostname / IP: `192.168.52.50`
 - Forward Port: `8090`
@@ -120,10 +118,10 @@ NPM paneli (`http://192.168.52.202:81`) → **Hosts → Proxy Hosts → Add Prox
 
 ## 6-qadam. Tekshirish
 
-Brauzerda va telefonda oching: **https://taklifnoma.uydashop.uz**
+Brauzerda va telefonda oching: **https://uydataklifnoma.uydashop.uz**
 
 ```bash
-curl -I https://taklifnoma.uydashop.uz
+curl -I https://uydataklifnoma.uydashop.uz
 ```
 
 `HTTP/2 200` chiqsa, sayt tayyor. Havolani jamoa guruhiga yuboring.

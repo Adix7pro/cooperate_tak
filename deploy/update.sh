@@ -7,7 +7,7 @@ set -euo pipefail
 
 ROOT=/opt/taklifnoma
 WEB_ROOT=/var/www/taklifnoma
-DOMAIN=taklifnoma.uydashop.uz
+DOMAIN=uydataklifnoma.uydashop.uz
 
 ok()   { printf '\033[32m✔ %s\033[0m\n' "$*"; }
 warn() { printf '\033[33m⚠ %s\033[0m\n' "$*"; }
