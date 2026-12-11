@@ -31,6 +31,17 @@ window.MATN = {
   bayramVaqti: "2026-12-21 16:00",                 // teskari sanoq shu vaqtgacha (YYYY-OO-KK SS:DD)
   qorboboGapi: "Xo-xo-xo! Yangi yil muborak!",     // uchayotgan Qorbobo bosilganda
 
+  /* ---------- Musiqa (tepadagi plastinka) ----------
+     O'z qo'shig'ingizni qo'yish:
+       1) mp3 faylni loyihadagi  assets  papkasiga tashlang,
+          masalan:  assets/musiqa.mp3
+       2) pastdagi qatorga o'sha fayl nomini yozing.
+     Qatorni bo'sh qoldirsangiz ( musiqa: "" ) yoki fayl topilmasa,
+     o'rnatilgan «Jingle Bells» kuyi chalinadi.
+     Fayl nomida bo'sh joy va o', g' kabi harflar bo'lmagani yaxshi. */
+  musiqa: "assets/musiqa.mp3",
+  musiqaOvozi: 0.8,                                // ovoz balandligi: 0 dan 1 gacha
+
   /* ---------- Ishtirokni tasdiqlash (bosh ekrandagi shaffof oyna) ---------- */
   ishtirok: {
     sarlavha: "Ishtirokni tasdiqlang",

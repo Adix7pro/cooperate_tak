@@ -97,9 +97,9 @@ body.locked{overflow:hidden}
 #door{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,22px);overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#3a0d12,#140406);transition:opacity .7s;
  --fw:min(94vw,calc((100vh - 150px) * .6012));--fh:calc(var(--fw) / .6012)}
 #door .sign{position:relative;z-index:5;width:min(94vw,760px);text-align:center;font:800 clamp(20px,4.4vw,44px)/1.12 Unbounded,sans-serif;color:var(--gold);text-shadow:0 0 18px rgba(255,209,102,.55),0 3px 0 #5c060c;text-wrap:balance;transition:opacity .5s}
-#door .frame{position:relative;z-index:2;flex:none;width:var(--fw);height:var(--fh);border-radius:10px;background:url(assets/eshik.webp) 0 0/100% 100%;box-shadow:0 20px 60px rgba(0,0,0,.6);perspective:1400px;transform-origin:50% 40%;transition:transform 1.1s cubic-bezier(.6,0,.4,1)}
+#door .frame{position:relative;z-index:2;flex:none;width:var(--fw);height:var(--fh);border-radius:10px;background:#2b1b1d url(assets/eshik.webp) 0 0/100% 100%;box-shadow:0 20px 60px rgba(0,0,0,.6);perspective:1400px;transform-origin:50% 40%;transition:transform 1.1s cubic-bezier(.6,0,.4,1)}
 #door .way{position:absolute;left:17%;right:17%;top:9%;bottom:0;background:radial-gradient(circle at 50% 45%,#fff6d6,#ffc857 45%,#1f7a4d 100%);overflow:hidden}
-#door .leaf{position:absolute;top:9%;bottom:0;width:33%;background-image:url(assets/eshik.webp);background-size:var(--fw) var(--fh);background-repeat:no-repeat;transition:transform 1.4s cubic-bezier(.6,0,.2,1) .25s;backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+#door .leaf{position:absolute;top:9%;bottom:0;width:33%;background-color:#8e1119;background-image:url(assets/eshik.webp);background-size:var(--fw) var(--fh);background-repeat:no-repeat;transition:transform 1.4s cubic-bezier(.6,0,.2,1) .25s;backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 #door .leaf.l{left:17%;transform-origin:0 50%;background-position:calc(var(--fw) * -.17) calc(var(--fh) * -.09)}
 #door .leaf.r{left:50%;transform-origin:100% 50%;background-position:calc(var(--fw) * -.5) calc(var(--fh) * -.09)}
 #door .enter{position:absolute;z-index:4;left:50%;top:36%;width:21%;aspect-ratio:1/1;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffd166 50%,#e0a92e);color:#7a0a11;font:800 clamp(10px,3vw,16px) Unbounded,sans-serif;cursor:pointer;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.45),0 0 26px rgba(255,209,102,.8);animation:pulse 1.6s ease-in-out infinite;transition:opacity .4s}
@@ -575,10 +575,18 @@ const sched=()=>{const ahead=ac.currentTime+.35;let guard=0;while(guard++<200){c
   if(t>ac.currentTime-.05){if(e.k==='m'){tone(mf(e.m),t,e.d*BEAT*.95,'triangle',.16);tone(mf(e.m+12),t,Math.min(.5,e.d*BEAT),'sine',.035)}else if(e.k==='b')tone(mf(e.m),t,e.d*BEAT*.8,'triangle',.13);else jingle(t,e.v)}
   evIdx++;if(evIdx>=events.length){evIdx=0;loopT0+=LOOP}}};
 const setVinyl=on=>{vinyl.classList.toggle('on',on);vinyl.setAttribute('aria-pressed',on?'true':'false')};
-const startMusic=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination);
+const startSynth=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination);
    noiseBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.2),ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   if(ac.state==='suspended')ac.resume();if(playing)return;playing=true;wantPlay=true;loopT0=ac.currentTime+.1;evIdx=0;sched();schedTimer=setInterval(sched,100);setVinyl(true)}catch(e){setVinyl(false)}};
-const stopMusic=()=>{playing=false;clearInterval(schedTimer);if(ac)try{ac.suspend()}catch(e){}setVinyl(false)};
+const stopSynth=()=>{playing=false;clearInterval(schedTimer);if(ac)try{ac.suspend()}catch(e){}setVinyl(false)};
+/* O'z musiqangiz: matn.js'dagi «musiqa» qatoridagi fayl (masalan assets/musiqa.mp3).
+   Fayl bo'lmasa yoki ochilmasa, yuqoridagi Jingle Bells chalinadi. */
+const song=String(M.musiqa||'').trim();let useFile=!!song,audio=null;
+if(useFile){audio=new Audio();audio.loop=true;audio.preload='auto';audio.volume=Math.min(1,Math.max(0,Number(M.musiqaOvozi)||.8));audio.src=song;
+ audio.addEventListener('error',()=>{if(!useFile)return;useFile=false;playing=false;if(wantPlay)startSynth()})}
+const startMusic=()=>{wantPlay=true;if(!useFile)return startSynth();
+ audio.play().then(()=>{playing=true;setVinyl(true)}).catch(err=>{if(err&&err.name==='NotAllowedError'){playing=false;setVinyl(false)}else{useFile=false;startSynth()}})};
+const stopMusic=()=>{if(!useFile)return stopSynth();audio.pause();playing=false;setVinyl(false)};
 vinyl.addEventListener('click',()=>{if(playing){wantPlay=false;stopMusic()}else startMusic()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing)stopMusic();}else if(wantPlay)startMusic()});
 
