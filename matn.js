@@ -47,6 +47,7 @@ window.MATN = {
   },
   bayramVaqti: "2026-12-21 16:00",                 // teskari sanoq shu vaqtgacha (YYYY-OO-KK SS:DD)
   qorboboGapi: "Xo-xo-xo! Yangi yil muborak!",     // uchayotgan Qorbobo bosilganda
+  choyGapi: "Marhamat, issiq choy! Yangi yilingiz shirin o'tsin!",   // bosh sahifada choynak kosaga choy quyganda
 
   /* ---------- Archa va idish-tovoq qahramonlar ----------
      Archadagi bezak yoki pastdagi choynak, qozon va boshqalar bosilganda
@@ -120,7 +121,8 @@ window.MATN = {
     { belgi: "oyin", rasm: "assets/memlar/oyin.jpg", stiker: ["HISOBOT YO'Q", "FAQAT BAYRAM"], nomi: "O'yin-kulgi", matn: "Bir kun hisobotlarsiz, faqat o'yin-kulgi: o'ynab qoling! Yilda bir marta hammani ko'rib, tanishib oling: bunday imkoniyat yana kelasi yil bo'ladi." },
     { belgi: "sahna", rasm: "assets/memlar/sahna.jpg", stiker: ["SAHNADA", "UYDA YULDUZI"], nomi: "Bayram sahna ko'rinishlari", matn: "Sahnada Uyda «yulduzlari» chiqadi. Kim kutilmagan iste'dodini ko'rsatadi, buni faqat kechaning o'zida bilasiz. Telefoningiz zaryadini oldindan to'ldirib keling!" },
     { belgi: "konkurs", rasm: "assets/memlar/konkurs.jpg", stiker: ["KIM ENG ZO'R?", "MEN"], nomi: "Konkurslar", matn: "Kim eng chaqqon, kim eng ijodkor, kim eng zo'ri? Faol qatnashganlarni yoqimli sovg'alar kutmoqda." },
-    { belgi: "surat", rasm: "assets/memlar/surat.jpg", stiker: ["PENSIYADA", "ESLAB YURAMIZ"], nomi: "Suratga tushish", matn: "Esdalik uchun rasmga tushing: kelasi yil yoki pensiya yoshida eslab yurasiz." }
+    { belgi: "surat", rasm: "assets/memlar/surat.jpg", stiker: ["PENSIYADA", "ESLAB YURAMIZ"], nomi: "Suratga tushish", matn: "Esdalik uchun rasmga tushing: kelasi yil yoki pensiya yoshida eslab yurasiz." },
+    { belgi: "dasturxon", rasm: "assets/memlar/sovga.jpg", stiker: ["SOVG'ALAR", "YO'LDA!"], nomi: "Esdalik sovg'alari", matn: "Yangi yilda ham yodda qoluvchi esdalik sovg'alari jamoadoshlaringiz nomidan." }
   ],
 
   /* ---------- Kecha dasturi ---------- */
