@@ -280,6 +280,8 @@ body.locked{overflow:hidden}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:start}
 .sched{list-style:none;margin:0;padding:0}
 .sched li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.sched .sdot{width:clamp(78px,9vw,112px);display:flex;justify-content:center;padding-top:6px}.sched .sdot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(255,210,90,.7)}
+.sched time{min-width:clamp(78px,9vw,112px)}
 .sched li:last-child{border-bottom:1px solid var(--line)}
 .sched time{font:800 clamp(22px,2.8vw,32px)/1 Unbounded,sans-serif;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
 .sched h3{margin-bottom:4px}
@@ -694,7 +696,7 @@ const sticker=f=>{const k=art[f.belgi]?f.belgi:'konkurs',id='stk'+(++stkN),c=lis
 /* to'lqin chet: yumaloq kvadrat atrofida 18 ta to'lqin */
 {let d='';const N=180;for(let i=0;i<=N;i++){const a=i/N*6.2832,c=Math.cos(a),sn=Math.sin(a),base=1/Math.pow(Math.pow(Math.abs(c),4)+Math.pow(Math.abs(sn),4),.25),rr=.455*base*(1+.035*Math.sin(18*a))*.985;d+=(i?'L':'M')+(.5+c*rr).toFixed(4)+' '+(.5+sn*rr).toFixed(4)}$('#wavyPath').setAttribute('d',d+'Z')}
 $('#feats').innerHTML=list(M.imkoniyatlar).map(f=>'<div class="feat">'+sticker(f)+'<h3>'+fmt(f.nomi)+'</h3><p>'+fmt(f.matn)+'</p></div>').join('');
-$('#sched').innerHTML=list(get('dastur.qadamlar')).map(q=>`<li><time>${esc(q.vaqt||'')}</time><div><h3>${fmt(q.nomi)}</h3><p>${fmt(q.matn)}</p></div></li>`).join('');
+$('#sched').innerHTML=list(get('dastur.qadamlar')).map(q=>`<li${q.vaqt?'':' class="nt"'}>${q.vaqt?`<time>${esc(q.vaqt)}</time>`:'<i class="sdot" aria-hidden="true"></i>'}<div><h3>${fmt(q.nomi)}</h3><p>${fmt(q.matn)}</p></div></li>`).join('');
 $('#foot').innerHTML=list(M.pastki).map(t=>`<span>${fmt(t)}</span>`).join('')+'<a href="#top">Yuqoriga</a>';
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small=Math.min(innerWidth,screen.width||innerWidth)<700;
@@ -772,7 +774,7 @@ const awards=list(get('nominatsiyalar.royxat'));
 const ribbon=['#e0202b','#1f7a4d','#3d8fd6'];
 const medal=(c,big)=>`<svg viewBox="0 0 78 96" aria-hidden="true"><path d="M18 0h16l10 34H28z" fill="${c}"/><path d="M60 0H44L34 34h16z" fill="${c}" opacity=".8"/><circle cx="39" cy="60" r="30" fill="${big?'#b5121b':'#ffd166'}"/><circle cx="39" cy="60" r="23" fill="none" stroke="${big?'#ffd166':'#e8b440'}" stroke-width="3"/><path d="M39 44l4.7 10 11 1.2-8.2 7.4 2.3 10.8-9.8-5.6-9.8 5.6 2.3-10.8-8.2-7.4 11-1.2z" fill="${big?'#ffd166':'#fff'}"/></svg>`;
 const boshN=get('nominatsiyalar.bosh');
-$('#awards').innerHTML=awards.map((a,i)=>`<div class="aw">${medal(ribbon[i%3])}<h3>${fmt(a)}</h3><p>${fmt(get('nominatsiyalar.kartaIzohi'))}</p></div>`).join('')+(boshN&&boshN.nomi?`<div class="aw hero2">${medal('#7a0a11',true)}<div><h3>${fmt(boshN.nomi)}</h3><p>${fmt(boshN.matn)}</p></div></div>`:'');
+$('#awards').innerHTML=awards.map((a,i)=>`<div class="aw">${medal(ribbon[i%3])}<h3>${fmt(a)}</h3>${get('nominatsiyalar.kartaIzohi')?`<p>${fmt(get('nominatsiyalar.kartaIzohi'))}</p>`:''}</div>`).join('')+(boshN&&boshN.nomi?`<div class="aw hero2">${medal('#7a0a11',true)}<div><h3>${fmt(boshN.nomi)}</h3><p>${fmt(boshN.matn)}</p></div></div>`:'');
 
 /* ---------- Countdown ---------- */
 const tp=String(M.bayramVaqti||'2026-12-21 19:00').match(/\d+/g)||[];

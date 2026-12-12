@@ -116,7 +116,7 @@ window.MATN = {
     { belgi: "sahna", rasm: "assets/memlar/sahna.jpg", stiker: ["SAHNADA", "UYDA YULDUZI"], nomi: "Bayram sahna ko'rinishlari", matn: "Sahnada Uyda «yulduzlari» chiqadi. Kim kutilmagan iste'dodini ko'rsatadi, buni faqat kechaning o'zida bilasiz. Telefoningiz zaryadini oldindan to'ldirib keling!" },
     { belgi: "konkurs", rasm: "assets/memlar/konkurs.jpg", stiker: ["KIM ENG ZO'R?", "MEN"], nomi: "Konkurslar", matn: "Kim eng chaqqon, kim eng ijodkor, kim eng zo'ri? Faol qatnashganlarni yoqimli sovg'alar kutmoqda." },
     { belgi: "surat", rasm: "assets/memlar/surat.jpg", stiker: ["PENSIYADA", "ESLAB YURAMIZ"], nomi: "Suratga tushish", matn: "Esdalik uchun rasmga tushing: kelasi yil yoki pensiya yoshida eslab yurasiz." },
-    { belgi: "dasturxon", rasm: "assets/memlar/sovga.jpg", stiker: ["SOVG'ALAR", "YO'LDA!"], nomi: "Esdalik sovg'alari", matn: "Yangi yilda ham yodda qoluvchi esdalik sovg'alari jamoadoshlaringiz nomidan." }
+    { belgi: "dasturxon", rasm: "assets/memlar/sovga.jpg", stiker: ["SOVG'ALAR", "YO'LDA!"], nomi: "Esdalik sovg'alari", matn: "Yangi yilda ham yodda qoluvchi esdalik sovg'alari." }
   ],
 
   /* ---------- Kecha dasturi ---------- */
@@ -125,11 +125,11 @@ window.MATN = {
     kirish: "Telefoningiz zaryadini to'ldirib, kayfiyatni o'zingiz bilan olib keling.",
     qadamlar: [
       { vaqt: "16:00", nomi: "Kutib olish va suratga tushish", matn: "Fotozona, archa yonida birinchi esdalik rasmlari." },
-      { vaqt: "16:30", nomi: "Bayram dasturxoni", matn: "Diyeta ertadan boshlanadi." },
-      { vaqt: "17:15", nomi: "Sahna ko'rinishlari", matn: "Uyda «yulduzlari» va kutilmagan iste'dodlar." },
-      { vaqt: "18:00", nomi: "Konkurslar", matn: "Eng chaqqon, eng ijodkor va eng zo'rlar uchun sovg'alar." },
-      { vaqt: "18:45", nomi: "Nominatsiyalar va taqdirlash", matn: "Yilning eng yaxshilarini birga tabriklaymiz." },
-      { vaqt: "19:30", nomi: "Raqs va o'yin-kulgi", matn: "Sovg'alar, musiqa va raqs." }
+      { vaqt: "", nomi: "Bayram dasturxoni", matn: "Diyeta ertadan boshlanadi." },
+      { vaqt: "", nomi: "Sahna ko'rinishlari", matn: "Uyda «yulduzlari» va kutilmagan iste'dodlar." },
+      { vaqt: "", nomi: "Konkurslar", matn: "Eng chaqqon, eng ijodkor va eng zo'rlar uchun sovg'alar." },
+      { vaqt: "", nomi: "Nominatsiyalar va taqdirlash", matn: "Yilning eng yaxshilarini birga tabriklaymiz." },
+      { vaqt: "", nomi: "Raqs va o'yin-kulgi", matn: "Sovg'alar, musiqa va raqs." }
     ]
   },
 
@@ -137,7 +137,7 @@ window.MATN = {
   nominatsiyalar: {
     sarlavha: "Nominatsiyalar",
     kirish: "Nominatsiyalar o'z egalarini kutmoqda.",
-    kartaIzohi: "G'olib kechada e'lon qilinadi",
+    kartaIzohi: "",                // bo'sh qoldirilsa kartada izoh chiqmaydi
     royxat: [
       "Yilning eng namunali sotuvchi maslahatchisi",
       "Yilning eng namunali hisobchisi",
