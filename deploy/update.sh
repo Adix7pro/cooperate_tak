@@ -54,7 +54,10 @@ sudo rsync -a --delete --include='index.html' --include='matn.js' --include='ass
 ok "index.html, matn.js va assets/ $WEB_ROOT ga ko'chirildi"
 
 if command -v pm2 >/dev/null 2>&1 && pm2 describe taklifnoma-api >/dev/null 2>&1; then
-  pm2 restart taklifnoma-api --update-env >/dev/null && ok "taklifnoma-api qayta ishga tushdi"
+  # Admin login/paroli /etc/taklifnoma.env faylidan olinadi (DEPLOY.md, 7-qadam): faylni o'zgartirsangiz, shu yerda kuchga kiradi
+  ( if [ -r /etc/taklifnoma.env ]; then set -a; . /etc/taklifnoma.env; set +a; fi
+    PORT=3095 DATA_DIR=/var/lib/taklifnoma pm2 restart taklifnoma-api --update-env >/dev/null ) && ok "taklifnoma-api qayta ishga tushdi"
+  [ -r /etc/taklifnoma.env ] || warn "/etc/taklifnoma.env yo'q: admin panelga kirib bo'lmaydi (DEPLOY.md, 7-qadam)"
 else
   warn "taklifnoma-api (pm2) topilmadi: tilaklar va javoblar saqlanmaydi. DEPLOY.md, 7-qadam"
 fi

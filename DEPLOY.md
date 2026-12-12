@@ -128,52 +128,64 @@ curl -I https://uydataklifnoma.uydashop.uz
 
 ---
 
-## 7-qadam. Tilaklar va javoblar uchun API (bir marta)
+## 7-qadam. API: tilaklar, javoblar, rasm archasi va admin panel (bir marta)
 
-Tilaklar devoriga yozilganlar hammaga ko'rinishi va ishtirok javoblari sizda yig'ilishi uchun `server/api.js` kerak. U Node bilan ishlaydi, qo'shimcha kutubxona o'rnatilmaydi.
+`server/api.js` tilaklarni, ishtirok javoblarini va archaga yuklangan rasm/videolarni saqlaydi, admin panelga kirishni tekshiradi. U Node bilan ishlaydi, qo'shimcha kutubxona o'rnatilmaydi.
+
+### 7.1. Ma'lumotlar papkasi
 
 ```bash
-# 1) Port bo'shligini tekshiring: hech narsa chiqmasa, 3095 bo'sh
+# Port bo'shligini tekshiring: hech narsa chiqmasa, 3095 bo'sh
 ss -ltnp | grep 3095
 
-# 2) Ma'lumotlar papkasi (tilaklar.json va javoblar.json shu yerda turadi)
+# tilaklar.json, javoblar.json, rasmlar.json va media/ (yuklangan fayllar) shu yerda turadi
 sudo mkdir -p /var/lib/taklifnoma
 sudo chown adham:adham /var/lib/taklifnoma
+```
 
-# 3) Tashkilotchi kaliti: chiqqan qatorni saqlab qo'ying, javoblarni ko'rish uchun kerak
-openssl rand -hex 16
+### 7.2. Admin login va parolini yozish
 
-# 4) Ishga tushirish (KALIT o'rniga 3-qadamdagi qatorni qo'ying)
-PORT=3095 DATA_DIR=/var/lib/taklifnoma ADMIN_KEY=KALIT pm2 start /opt/taklifnoma/server/api.js --name taklifnoma-api
+Login va parol `/etc/taklifnoma.env` faylida, faqat serverda turadi (GitHub'ga tushmaydi). Buyruq ularni so'raydi: parol yozilayotganda ekranda ko'rinmaydi va buyruqlar tarixiga tushmaydi. Quyidagi 4 qatorni birma-bir ishga tushiring:
+
+```bash
+read -p "Admin login: " L; read -s -p "Admin parol: " P; echo
+printf 'ADMIN_LOGIN=%q\nADMIN_PAROL=%q\nADMIN_KEY=%q\n' "$L" "$P" "$(openssl rand -hex 16)" | sudo tee /etc/taklifnoma.env >/dev/null
+sudo chown adham:adham /etc/taklifnoma.env && sudo chmod 600 /etc/taklifnoma.env
+unset L P
+```
+
+Login va parolni eslab qoling. Keyin almashtirmoqchi bo'lsangiz, shu 4 qatorni qayta ishga tushiring va 7.3 dagi ikkinchi buyruqni bajaring (yoki `update.sh`).
+
+### 7.3. Ishga tushirish
+
+```bash
+pm2 delete taklifnoma-api 2>/dev/null
+( set -a; . /etc/taklifnoma.env; set +a; PORT=3095 DATA_DIR=/var/lib/taklifnoma pm2 start /opt/taklifnoma/server/api.js --name taklifnoma-api --update-env )
 pm2 save
 
-# 5) nginx'ga /api/ yo'lini qo'shish (repodagi yangi konfiguratsiya)
+# nginx: /api/ va rasm yuklash yo'llari (repodagi yangi konfiguratsiya)
 sudo cp /opt/taklifnoma/deploy/nginx/uydataklifnoma.uydashop.uz.conf /etc/nginx/sites-available/
 sudo nginx -t && sudo systemctl reload nginx
 
-# 6) Tekshirish: {"items":[...]} chiqishi kerak
-curl -s -H "Host: uydataklifnoma.uydashop.uz" http://192.168.52.50:8090/api/tilaklar
+# Tekshirish: {"items":[...]} chiqishi kerak
+curl -s -H "Host: uydataklifnoma.uydashop.uz" http://192.168.52.50:8090/api/rasmlar
 ```
 
-Keyingi yangilashlarda `update.sh` API'ni o'zi qayta ishga tushiradi.
+Keyingi yangilashlarda `update.sh` API'ni o'zi qayta ishga tushiradi va `/etc/taklifnoma.env` ni qayta o'qiydi.
 
-### Javoblarni ko'rish
+### Admin panel
 
-Brauzerda oching (KALIT o'rniga o'z kalitingiz):
+Saytda «Bizning archa» bo'limidagi sovg'a qutilari ichida **yozuvsiz quti** bor (oq lentali qizil quti). Uni **ketma-ket 3 marta** bosing: login oynasi ochiladi. Panelda:
 
-- Ro'yxat va hisob: `https://uydataklifnoma.uydashop.uz/api/javoblar?kalit=KALIT`
-- Excel uchun: `https://uydataklifnoma.uydashop.uz/api/javoblar.csv?kalit=KALIT`
+- **Rasmlar**: ism va izohni tahrirlash, «Archada ko'rsatmaslik» (yashirish), butunlay o'chirish;
+- **Tilaklar**: nomaqbul tilakni o'chirish;
+- **Javoblar**: «Albatta / Ehtimol / Afsus» soni va Excel uchun CSV.
 
-Har bir odamning oxirgi javobi ko'rsatiladi (ismi bo'yicha). Kalitni faqat tashkilotchilar bilsin.
+Kirish 12 soat amal qiladi; «Chiqish» tugmasi bilan darhol chiqiladi. Parolni 15 daqiqada 6 martadan ko'p noto'g'ri yozilsa, server vaqtincha qabul qilmaydi.
 
-### Nomaqbul tilakni o'chirish
+### Yuklangan fayllar
 
-```bash
-# tilakning id raqamini topish
-curl -s -H "Host: uydataklifnoma.uydashop.uz" http://192.168.52.50:8090/api/tilaklar
-# o'chirish (ID va KALIT o'rniga)
-curl -s -X DELETE -H "Host: uydataklifnoma.uydashop.uz" "http://192.168.52.50:8090/api/tilaklar/ID?kalit=KALIT"
-```
+Video 50 MB va 15 soniyadan oshmasligi brauzerda ham, serverda ham tekshiriladi (raqamlarni o'zgartirmoqchi bo'lsangiz: `/etc/taklifnoma.env` ga `VIDEO_MB=` va `VIDEO_SONIYA=` qo'shing, `matn.js` dagi `archa.videoMb`/`archa.videoSoniya` ni ham shunga moslang). Rasmlar brauzerda 1600 px gacha kichraytiriladi. Fayllar `/var/lib/taklifnoma/media` da turadi: bo'sh joyni `du -sh /var/lib/taklifnoma/media` bilan tekshiring.
 
 ---
 
@@ -206,4 +218,6 @@ Skript `matn.js` da qo'shtirnoq yoki vergul xatosi bo'lsa, saytni yangilamaydi v
 | Boshqa sayt ochilyapti | `server_name` noto'g'ri yoki `sites-enabled` ga ulanmagan: 4-qadam |
 | Sayt tepasida «matn.js topilmadi» | `matn.js` da xato: kompyuterda tuzatib, qayta push qiling |
 | Sertifikat xatosi | NPM → SSL yorlig'i: sertifikatni qayta so'rang (5-qadam) |
+| Video yuklashda «Fayl juda katta» (413) | nginx konfiguratsiyasi yangilanmagan (7.3), yoki Nginx Proxy Manager'da shu hostning Advanced bo'limiga `client_max_body_size 60m;` qo'shing |
+| Admin panel «Login yoki parol noto'g'ri» / «berilmagan» | `/etc/taklifnoma.env` ni tekshiring (7.2), keyin 7.3 dagi pm2 buyruqlari |
 | Tilak yonida «(faqat sizda)» chiqyapti | API ishlamayapti: `pm2 logs taklifnoma-api`, nginx'da `/api/` borligini tekshiring (7-qadam) |

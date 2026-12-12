@@ -19,7 +19,7 @@ window.MATN = {
 
   /* ---------- Kirish (konvert) ---------- */
   kirishTugma: "Kirish",                           // konvert muhridagi tugma
-  tumanYozuvi: "Tumanni barmog'ingiz bilan arting",   // kirishdagi tuman ustidagi ko'rsatma
+  tumanYozuvi: "Tumanni barmog'ingiz bilan arting, keyin «Kirish»ni bosing",   // kirishdagi tuman ustidagi ko'rsatma
 
   /* ---------- Bosh ekran ---------- */
   sahifaNomi: "Yangi yil korporativi 2026",        // brauzer yorlig'idagi nom
@@ -81,7 +81,6 @@ window.MATN = {
   /* ---------- Ishtirokni tasdiqlash (sahifa oxiridagi chipta) ---------- */
   ishtirok: {
     sarlavha: "Ishtirokni tasdiqlang",
-    ism: "Ism va familiya",
     savol: "Kelasizmi?",
     variantlar: { ha: "Albatta", balki: "Ehtimol", yoq: "Afsus, yo'q" },
     tugma: "Yuborish",
@@ -118,10 +117,10 @@ window.MATN = {
            Rasm kvadrat bo'lgani yaxshi; chetlari o'zi to'lqin shaklida kesiladi. */
   imkoniyatlar: [
     { belgi: "dasturxon", rasm: "assets/memlar/dasturxon.jpg", stiker: ["DIYETA", "1-YANVARDAN"], nomi: "Bayram dasturxoni", matn: "Diyeta endi ertadan! Mazzali dasturxon sizni kutmoqda." },
-    { belgi: "oyin", rasm: "", stiker: ["wow", "juda bayram", "hisobot yo'q"], nomi: "O'yin-kulgi", matn: "Bir kun hisobotlarsiz, faqat o'yin-kulgi: o'ynab qoling! Yilda bir marta hammani ko'rib, tanishib oling: bunday imkoniyat yana kelasi yil bo'ladi." },
-    { belgi: "sahna", rasm: "", stiker: ["SAHNADA", "UYDA YULDUZI"], nomi: "Bayram sahna ko'rinishlari", matn: "Sahnada Uyda «yulduzlari» chiqadi. Kim kutilmagan iste'dodini ko'rsatadi, buni faqat kechaning o'zida bilasiz. Telefoningiz zaryadini oldindan to'ldirib keling!" },
-    { belgi: "konkurs", rasm: "", stiker: ["KIM ENG ZO'R?", "MEN"], nomi: "Konkurslar", matn: "Kim eng chaqqon, kim eng ijodkor, kim eng zo'ri? Faol qatnashganlarni yoqimli sovg'alar kutmoqda." },
-    { belgi: "surat", rasm: "", stiker: ["PENSIYADA", "ESLAB YURAMIZ"], nomi: "Suratga tushish", matn: "Esdalik uchun rasmga tushing: kelasi yil yoki pensiya yoshida eslab yurasiz." }
+    { belgi: "oyin", rasm: "assets/memlar/oyin.jpg", stiker: ["HISOBOT YO'Q", "FAQAT BAYRAM"], nomi: "O'yin-kulgi", matn: "Bir kun hisobotlarsiz, faqat o'yin-kulgi: o'ynab qoling! Yilda bir marta hammani ko'rib, tanishib oling: bunday imkoniyat yana kelasi yil bo'ladi." },
+    { belgi: "sahna", rasm: "assets/memlar/sahna.jpg", stiker: ["SAHNADA", "UYDA YULDUZI"], nomi: "Bayram sahna ko'rinishlari", matn: "Sahnada Uyda «yulduzlari» chiqadi. Kim kutilmagan iste'dodini ko'rsatadi, buni faqat kechaning o'zida bilasiz. Telefoningiz zaryadini oldindan to'ldirib keling!" },
+    { belgi: "konkurs", rasm: "assets/memlar/konkurs.jpg", stiker: ["KIM ENG ZO'R?", "MEN"], nomi: "Konkurslar", matn: "Kim eng chaqqon, kim eng ijodkor, kim eng zo'ri? Faol qatnashganlarni yoqimli sovg'alar kutmoqda." },
+    { belgi: "surat", rasm: "assets/memlar/surat.jpg", stiker: ["PENSIYADA", "ESLAB YURAMIZ"], nomi: "Suratga tushish", matn: "Esdalik uchun rasmga tushing: kelasi yil yoki pensiya yoshida eslab yurasiz." }
   ],
 
   /* ---------- Kecha dasturi ---------- */
@@ -158,6 +157,27 @@ window.MATN = {
   /* ---------- Tilaklar devori ----------
      Saytda yozilgan tilaklar serverda yig'iladi va hammaga ko'rinadi.
      Pastdagi «royxat» esa doim ko'rinadigan namuna tilaklar. */
+  /* ---------- Rasm archasi ----------
+     Mehmonlar rasm yoki qisqa video yuklaydi, ular archada hammaga ko'rinadi.
+     Rasm ko'paygan sari archa kattalashadi. Video chegarasi serverda ham tekshiriladi
+     (VIDEO_MB va VIDEO_SONIYA, DEPLOY.md 7-qadam), bu yerdagi raqamlar bilan bir xil bo'lsin. */
+  archa: {
+    sarlavha: "Bizning archa",
+    kirish: "Bayram rasmingiz yoki qisqa videongizni yuklang: u archaga osiladi va hammaga ko'rinadi.",
+    tugma: "Rasm yoki video yuklash",
+    ism: "Ismingiz",
+    izoh: "Bir og'iz so'z (ixtiyoriy)",
+    qoida: "Video {mb} MB dan va {soniya} soniyadan oshmasin. Rasmlar avtomatik kichraytiriladi.",
+    videoMb: 50,
+    videoSoniya: 15,
+    yuklanmoqda: "Yuklanmoqda…",
+    tayyor: "Rahmat! Rasmingiz archaga osildi.",
+    xato: "Yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    bosh: "Bu yer sizning rasmingizni kutmoqda",
+    // Archa tagidagi sovg'a qutilari ustidagi yozuvlar
+    qutilar: ["Choynak", "Qozon", "Piyola", "Tova", "Likopcha", "Kosa"]
+  },
+
   tilaklar: {
     sarlavha: "Tilaklar devori",
     kirish: "Hamkasblarga Yangi yil tilagini qoldiring.",
