@@ -1117,7 +1117,7 @@ $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={go:docu
   a3.hidden=false;a3load.textContent=U.yuklanmoqda||'';a3load.hidden=false;a3gl.classList.remove('show');document.body.classList.add('locked');
   void a3.offsetWidth;a3.classList.add('on');
   const w=wind(1700,false);
-  const ready=import('./assets/archa3d.js?v=4').then(mod=>mod.start(a3gl,api));
+  const ready=import('./assets/archa3d.js?v=5').then(mod=>mod.start(a3gl,api));
   Promise.all([ready,w]).then(([s])=>{scene3=s;a3load.hidden=true;a3gl.classList.add('show');$('#a3cnt').textContent=items.length?String(U.hisob||'').replace('{n}',items.length):(U.bosh||'');
    const sf=a3gl.getBoundingClientRect();if(typeof fire==='function'){fire(sf.width*.5,sf.height*.35)}})
    .catch(()=>{a3load.textContent=U.xato||'Xato'}).finally(()=>{busy3=false})};

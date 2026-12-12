@@ -619,7 +619,8 @@ export async function start(host, api) {
 
   /* ---------- tilaklar doskasi (chap devorda): rangli qog'ozchalar, bosilsa kattalashadi ---------- */
   {
-    const wishes = (api.wishes ? api.wishes() : []).filter(w => w && w.matn).slice(0, lite ? 24 : 40);
+    const wishes = (api.wishes ? api.wishes() : []).filter(w => w && w.matn).slice(0, 400);          // ko'paysa qog'ozlar kichrayadi
+    const TW = wishes.length <= 30 ? 256 : wishes.length <= 100 ? 160 : 112, k = TW / 256;   // kichik qog'ozga kichik tekstura
     const bw = 3.8, bh = 2.6, wbG = new T.Group(); wbG.position.set(-S + .22, 3.35, 3.35); wbG.rotation.y = Math.PI / 2; leftG.add(wbG);
     const cork = tex(256, 256, (g, w, h) => { g.fillStyle = '#b98a55'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${R() < .5 ? '90,55,25' : '235,200,150'},${.15 + R() * .2})`; g.fillRect(R() * w, R() * h, 1 + R() * 2.5, 1 + R() * 2.5); } }, [2, 1.4]);
     rbox(bw + .24, bh + .24, .08, .03, M.darkWood, 0, 0, .02, wbG, false);
@@ -633,17 +634,17 @@ export async function start(host, api) {
     const wrap = (g, text, maxW, maxL) => { const words = String(text).split(/\s+/); let lines = [], cur = ''; for (const wd of words) { const tst = cur ? cur + ' ' + wd : wd; if (g.measureText(tst).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = tst; } if (cur) lines.push(cur); if (lines.length > maxL) { lines = lines.slice(0, maxL); lines[maxL - 1] = lines[maxL - 1].replace(/.{0,2}$/, '…'); } return lines; };
     wishes.forEach((w, i) => {
       const col = cols[i % cols.length];
-      const nt = tex(256, 256, (g, W, H) => {
+      const nt = tex(TW, TW, (g, W, H) => {
         g.fillStyle = col; g.fillRect(0, 0, W, H); const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(255,255,255,.25)'); gr.addColorStop(1, 'rgba(0,0,0,.08)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-        g.fillStyle = '#3a1a10'; g.textAlign = 'center'; let fsz = 30, lines;
-        do { g.font = `600 ${fsz}px Manrope, "Segoe UI", sans-serif`; lines = wrap(g, w.matn, W - 34, 6); fsz -= 2; } while (fsz > 16 && lines.length * fsz * 1.25 > H - 80);
-        const lh = (fsz + 2) * 1.22, y0b = (H - 50 - lines.length * lh) / 2 + lh * .8;
+        g.fillStyle = '#3a1a10'; g.textAlign = 'center'; let fsz = Math.round(30 * k), lines;
+        do { g.font = `600 ${fsz}px Manrope, "Segoe UI", sans-serif`; lines = wrap(g, w.matn, W - 34 * k, 6); fsz -= 1; } while (fsz > 9 && lines.length * fsz * 1.25 > H - 80 * k);
+        const lh = (fsz + 1) * 1.22, y0b = (H - 50 * k - lines.length * lh) / 2 + lh * .8;
         lines.forEach((ln, k) => g.fillText(ln, W / 2, y0b + k * lh));
-        g.fillStyle = '#9c1420'; g.font = '800 22px Manrope, sans-serif'; g.fillText('— ' + String(w.ism || '').slice(0, 22), W / 2, H - 22);
+        g.fillStyle = '#9c1420'; g.font = `800 ${Math.max(9, Math.round(22 * k))}px Manrope, sans-serif`; g.fillText('— ' + String(w.ism || '').slice(0, 22), W / 2, H - 22 * k);
       });
       const c = i % cN, rI = Math.floor(i / cN), x = -bw / 2 + cw * (c + .5) + (R() - .5) * cw * .08, y = bh / 2 - .3 - ch * (rI + .5) + (R() - .5) * ch * .06;
       const note = mesh(new T.PlaneGeometry(ns, ns), std('#ffffff', { map: nt, roughness: .85 }), x, y, .09 + i * .0005, wbG, false); note.rotation.z = (R() - .5) * .14;
-      mesh(new T.SphereGeometry(.035, 10, 8), std(['#c81d25', '#2f6fd6', '#e0a526'][i % 3], { roughness: .3 }), x, y + ns * .4, .12, wbG, false);
+      mesh(new T.SphereGeometry(Math.min(.035, ns * .09), 10, 8), std(['#c81d25', '#2f6fd6', '#e0a526'][i % 3], { roughness: .3 }), x, y + ns * .4, .12, wbG, false);
       markClick(note, { kind: 'wish', w, root: note });
     });
   }
