@@ -177,12 +177,18 @@ window.MATN = {
       tugma: "3D",
       tugmaIzoh: "ko'rish",
       qaytish: "Qaytish",
-      yordam: "Barmoq bilan aylantiring, yaqinlashtiring, rasmni bosing",
+      yordam: "Barmoq bilan aylantiring, yaqinlashtiring, rasm, idish va sovg'alarni bosing",
       yuklanmoqda: "Sehrli shamol archani olib ketmoqda…",
       hisob: "Archada {n} ta rasm va video",
       bosh: "Archa sizning rasmingizni kutmoqda!",
       xato: "3D ko'rinish yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.",
-      lavha: ["Yangi yil", "muborak!"]
+      lavha: ["Yangi yil", "muborak!"],
+      yurish: "Xonada yurish",
+      tepadan: "Tepadan ko'rish",
+      yordamYurish: "Sudrab atrofga qarang · polni bosib yuring · joystik yoki W A S D · idishlar, sovg'alar va grammofonni bosing",
+      musiqaYoq: "♪ Musiqa yangradi",
+      musiqaOch: "Musiqa to'xtadi",
+      doska: "Tilaklar devori"
     }
   },
 

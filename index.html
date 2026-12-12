@@ -395,6 +395,18 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .a3info{position:absolute;z-index:3;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);text-align:center;color:#fff3d6;font:600 13px/1.4 Manrope,sans-serif;background:rgba(40,4,8,.55);padding:9px 16px;border-radius:16px;pointer-events:none}
 .a3info b{display:block;color:#ffd166;font:800 15px/1.3 Unbounded,sans-serif;margin-bottom:2px}
 .a3load{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff3d6;font:800 17px/1.4 Manrope,sans-serif;text-align:center;max-width:80%}
+.lbwish{width:min(86vw,460px);aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:34px;border-radius:6px;color:#3a1a10;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.lbwish p{margin:0;font:600 clamp(19px,4.6vw,27px)/1.4 Manrope,sans-serif;overflow:auto}
+.lbwish b{color:#9c1420;font:800 18px/1.2 Manrope,sans-serif}
+.a3mode{position:absolute;z-index:3;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:11px 16px;border:2px solid #ffd166;border-radius:999px;background:rgba(60,6,12,.75);color:#ffd166;font:800 14px/1 Manrope,sans-serif;cursor:pointer}
+.a3joy{position:absolute;z-index:3;left:max(18px,env(safe-area-inset-left));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,rgba(255,248,238,.18),rgba(255,248,238,.06));border:2px solid rgba(255,209,102,.6);touch-action:none}
+.a3joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e0a92e);box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none}
+.a3say{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-115%) scale(.6);opacity:0;max-width:min(78vw,300px);width:max-content;background:#fff8ee;color:#7a0a11;font:800 15px/1.35 Manrope,sans-serif;text-align:center;padding:11px 15px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.4);pointer-events:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.a3say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff8ee}
+.a3say b{display:block;color:#c8102e;font:800 13px/1.2 Unbounded,sans-serif;margin-bottom:3px}
+.a3say.show{opacity:1;transform:translate(-50%,-115%) scale(1)}
+@media(hover:hover) and (pointer:fine){.a3joy{opacity:.75}}
+@media(max-width:700px){.a3joy{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px);width:104px;height:104px}.a3info{font-size:11.5px;padding:7px 12px}.a3info b{font-size:13px}.a3mode{padding:10px 13px;font-size:13px}}
 .mdl{position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(20,2,4,.86);display:flex;align-items:center;justify-content:center;padding:14px}
 .mdl[hidden]{display:none}
 .mbox{position:relative;background:#fff8ee;color:#3a0a0e;border-radius:20px;max-width:min(96vw,760px);max-height:92vh;overflow:auto;padding:18px;text-align:left}
@@ -1098,12 +1110,14 @@ $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={go:docu
     if(q.s){x.save();x.translate(px,py);x.rotate(e*6);x.globalAlpha=al;x.fillStyle=q.c;x.beginPath();for(let j=0;j<8;j++){const rr=j%2?q.r*.35:q.r*1.6,an=j*Math.PI/4;x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}x.fill();x.restore()}
     else{const dir=out?-1:1;x.globalAlpha=al*.55;x.strokeStyle=q.c;x.lineWidth=1.6;x.lineCap='round';x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px-dir*q.l*.5,py-14*Math.sin(q.a+e*4),px-dir*q.l,py);x.stroke()}}
    x.globalAlpha=1;requestAnimationFrame(f)};requestAnimationFrame(f)});
- const api={items:()=>items.slice(),open:openItem,rowsFor,lite,text:U};
+ const api={items:()=>items.slice(),open:openItem,rowsFor,lite,text:U,tabriklar:list(M.tabriklar),qutilar:list(A.qutilar),music:{toggle:()=>$('#vinyl').click(),on:()=>$('#vinyl').classList.contains('on')},
+  wishes:()=>[...server.map(w=>({ism:w.ism,matn:w.matn})),...local.map(w=>({ism:w.n,matn:w.t})),...fixed.map(w=>({ism:String(w.ism||'').replace(/\*/g,''),matn:String(w.matn||'').replace(/\*/g,'')}))],
+  openWish:w=>{const c=['#ffe680','#ffb3c7','#b8f0c8','#a8d8ff','#ffc999','#d9c2ff'][Math.floor(Math.random()*6)];lbIn.innerHTML='<div class="lbwish" style="background:'+c+'"><p>'+esc(w.matn)+'</p><b>— '+esc(w.ism||'')+'</b></div>';lb.hidden=false}};
  const open3d=()=>{if(busy3||!a3.hidden)return;busy3=true;
   a3.hidden=false;a3load.textContent=U.yuklanmoqda||'';a3load.hidden=false;a3gl.classList.remove('show');document.body.classList.add('locked');
   void a3.offsetWidth;a3.classList.add('on');
   const w=wind(1700,false);
-  const ready=import('./assets/archa3d.js?v=1').then(mod=>mod.start(a3gl,api));
+  const ready=import('./assets/archa3d.js?v=4').then(mod=>mod.start(a3gl,api));
   Promise.all([ready,w]).then(([s])=>{scene3=s;a3load.hidden=true;a3gl.classList.add('show');$('#a3cnt').textContent=items.length?String(U.hisob||'').replace('{n}',items.length):(U.bosh||'');
    const sf=a3gl.getBoundingClientRect();if(typeof fire==='function'){fire(sf.width*.5,sf.height*.35)}})
    .catch(()=>{a3load.textContent=U.xato||'Xato'}).finally(()=>{busy3=false})};
