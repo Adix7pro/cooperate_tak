@@ -159,7 +159,7 @@ window.MATN = {
      (VIDEO_MB va VIDEO_SONIYA, DEPLOY.md 7-qadam), bu yerdagi raqamlar bilan bir xil bo'lsin. */
   archa: {
     sarlavha: "Bizning archa",
-    kirish: "Bayram rasmingiz yoki qisqa videongizni yuklang: u archaga osiladi va hammaga ko'rinadi.",
+    kirish: "Bayram rasmingiz yoki qisqa videongizni yuklang: u archaga osiladi va hammaga ko'rinadi. Sizga bir sirni ochaman: qancha ko'p rasm joylasangiz, archamiz shuncha o'sadi!",
     tugma: "Rasm yoki video yuklash",
     ism: "Ismingiz",
     izoh: "Bir og'iz so'z (ixtiyoriy)",
@@ -171,7 +171,19 @@ window.MATN = {
     xato: "Yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
     bosh: "Bu yer sizning rasmingizni kutmoqda",
     // Archa tagidagi sovg'a qutilari ustidagi yozuvlar
-    qutilar: ["Choynak", "Qozon", "Piyola", "Tova", "Likopcha", "Kosa"]
+    qutilar: ["Choynak", "Qozon", "Piyola", "Tova", "Likopcha", "Kosa"],
+    // Archa tanasidagi «3D» tugmasi va 3D xona ko'rinishi
+    uchD: {
+      tugma: "3D",
+      tugmaIzoh: "ko'rish",
+      qaytish: "Qaytish",
+      yordam: "Barmoq bilan aylantiring, yaqinlashtiring, rasmni bosing",
+      yuklanmoqda: "Sehrli shamol archani olib ketmoqda…",
+      hisob: "Archada {n} ta rasm va video",
+      bosh: "Archa sizning rasmingizni kutmoqda!",
+      xato: "3D ko'rinish yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.",
+      lavha: ["Yangi yil", "muborak!"]
+    }
   },
 
   tilaklar: {
