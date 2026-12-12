@@ -17,9 +17,8 @@
 */
 window.MATN = {
 
-  /* ---------- Kirish eshigi ---------- */
-  kirishYozuvi: "Welcome to Uyda Korporative",    // eshik tepasidagi yozuv
-  kirishTugma: "Kelaman",                          // gulchambar ichidagi tugma
+  /* ---------- Kirish (konvert) ---------- */
+  kirishTugma: "Kirish",                           // konvert muhridagi tugma
 
   /* ---------- Bosh ekran ---------- */
   sahifaNomi: "Yangi yil korporativi 2026",        // brauzer yorlig'idagi nom
@@ -27,7 +26,24 @@ window.MATN = {
   sarlavhaOltin: "esda qolarli kecha!",            // oltin rangdagi qism
   kichikSarlavha: "Korporativ Yangi yil kechasi 2026",
   sanaMatni: "21-dekabr, dushanba · 16:00",
-  manzil: "Manzil: tez orada e'lon qilinadi",      // sana tagida chiqadi
+  manzil: "Sulola restorani, Toshkent, Sag'bon 11-tor ko'chasi, 4",   // sana tagida chiqadi
+  tugmaIshtirok: "Kelaman!",                       // bosh ekrandagi tugma (pastdagi chiptaga olib boradi)
+
+  /* ---------- Manzil va xarita ----------
+     lon/lat: xaritadagi nuqta. oid: Yandex xaritadagi tashkilot raqami
+     (havoladagi /org/sulola/36749438607/ qismidagi son). */
+  xarita: {
+    sarlavha: "Qayerda?",
+    nomi: "Sulola restorani",
+    manzil: "Toshkent, Sag'bon 11-tor ko'chasi, 4",
+    lon: 69.224750,
+    lat: 41.361910,
+    oid: "36749438607",
+    havola: "https://yandex.uz/maps/org/sulola/36749438607/",
+    tugmaKorish: "Xaritada ko'rish",
+    tugmaOchish: "Yandex xaritada ochish",
+    tugmaYol: "Yo'nalish olish"
+  },
   bayramVaqti: "2026-12-21 16:00",                 // teskari sanoq shu vaqtgacha (YYYY-OO-KK SS:DD)
   qorboboGapi: "Xo-xo-xo! Yangi yil muborak!",     // uchayotgan Qorbobo bosilganda
 
@@ -42,14 +58,16 @@ window.MATN = {
   musiqa: "assets/musiqa.mp3",
   musiqaOvozi: 0.8,                                // ovoz balandligi: 0 dan 1 gacha
 
-  /* ---------- Ishtirokni tasdiqlash (bosh ekrandagi shaffof oyna) ---------- */
+  /* ---------- Ishtirokni tasdiqlash (sahifa oxiridagi chipta) ---------- */
   ishtirok: {
     sarlavha: "Ishtirokni tasdiqlang",
-    izoh: "Iltimos, 18-dekabrgacha javob bering.",
     ism: "Ism va familiya",
     savol: "Kelasizmi?",
     variantlar: { ha: "Albatta", balki: "Ehtimol", yoq: "Afsus, yo'q" },
     tugma: "Yuborish",
+    muhr: { ha: "KUTAMIZ!", balki: "O'YLAB KO'RING", yoq: "AFSUS" },   // chiptaga bosiladigan muhr
+    yuborildi: "Javobingiz tashkilotchilarga yetib bordi.",
+    yuborilmadi: "Internet yoki server bilan muammo: javob faqat shu telefonda saqlandi, tashkilotchiga ham ayting.",
     javoblar: {
       ha: "Ajoyib! Sizni kutamiz.",
       balki: "Tushunarli, 18-dekabrgacha aniq javob bering.",
@@ -72,28 +90,31 @@ window.MATN = {
   taqiq: "Bu kecha ish haqida gapirish taqiqlanadi!",
 
   /* ---------- Kechada nimalar bor (mem-stikerlar) ----------
-     belgi: dasturxon | oyin | sahna | konkurs | surat  (stiker rasmi)
-     stiker: stiker ustidagi mem yozuvi [yuqori, past] */
+     belgi: dasturxon | oyin | sahna | konkurs | surat  (o'rnatilgan chizilgan stiker)
+     stiker: stiker ustidagi mem yozuvi [yuqori, past]
+     rasm: o'zingiz tanlagan kulgili rasm. Faylni  assets/memlar/  papkasiga
+           tashlab, nomini yozing, masalan  rasm: "assets/memlar/1.jpg".
+           Bo'sh qolsa ( rasm: "" ), chizilgan stiker chiqadi.
+           Rasm kvadrat bo'lgani yaxshi; chetlari o'zi to'lqin shaklida kesiladi. */
   imkoniyatlar: [
-    { belgi: "dasturxon", stiker: ["DIYETA", "1-YANVARDAN"], nomi: "Bayram dasturxoni", matn: "Diyeta endi ertadan! Mazzali dasturxon sizni kutmoqda." },
-    { belgi: "oyin", stiker: ["wow", "juda bayram", "hisobot yo'q"], nomi: "O'yin-kulgi", matn: "Bir kun hisobotlarsiz, faqat o'yin-kulgi: o'ynab qoling! Yilda bir marta hammani ko'rib, tanishib oling: bunday imkoniyat yana kelasi yil bo'ladi." },
-    { belgi: "sahna", stiker: ["SAHNADA", "UYDA YULDUZI"], nomi: "Bayram sahna ko'rinishlari", matn: "Sahnada Uyda «yulduzlari» chiqadi. Kim kutilmagan iste'dodini ko'rsatadi, buni faqat kechaning o'zida bilasiz. Telefoningiz zaryadini oldindan to'ldirib keling!" },
-    { belgi: "konkurs", stiker: ["KIM ENG ZO'R?", "MEN"], nomi: "Konkurslar", matn: "Kim eng chaqqon, kim eng ijodkor, kim eng zo'ri? Faol qatnashganlarni yoqimli sovg'alar kutmoqda." },
-    { belgi: "surat", stiker: ["PENSIYADA", "ESLAB YURAMIZ"], nomi: "Suratga tushish", matn: "Esdalik uchun rasmga tushing: kelasi yil yoki pensiya yoshida eslab yurasiz." }
+    { belgi: "dasturxon", rasm: "", stiker: ["DIYETA", "1-YANVARDAN"], nomi: "Bayram dasturxoni", matn: "Diyeta endi ertadan! Mazzali dasturxon sizni kutmoqda." },
+    { belgi: "oyin", rasm: "", stiker: ["wow", "juda bayram", "hisobot yo'q"], nomi: "O'yin-kulgi", matn: "Bir kun hisobotlarsiz, faqat o'yin-kulgi: o'ynab qoling! Yilda bir marta hammani ko'rib, tanishib oling: bunday imkoniyat yana kelasi yil bo'ladi." },
+    { belgi: "sahna", rasm: "", stiker: ["SAHNADA", "UYDA YULDUZI"], nomi: "Bayram sahna ko'rinishlari", matn: "Sahnada Uyda «yulduzlari» chiqadi. Kim kutilmagan iste'dodini ko'rsatadi, buni faqat kechaning o'zida bilasiz. Telefoningiz zaryadini oldindan to'ldirib keling!" },
+    { belgi: "konkurs", rasm: "", stiker: ["KIM ENG ZO'R?", "MEN"], nomi: "Konkurslar", matn: "Kim eng chaqqon, kim eng ijodkor, kim eng zo'ri? Faol qatnashganlarni yoqimli sovg'alar kutmoqda." },
+    { belgi: "surat", rasm: "", stiker: ["PENSIYADA", "ESLAB YURAMIZ"], nomi: "Suratga tushish", matn: "Esdalik uchun rasmga tushing: kelasi yil yoki pensiya yoshida eslab yurasiz." }
   ],
 
   /* ---------- Kecha dasturi ---------- */
   dastur: {
     sarlavha: "Kecha dasturi",
     kirish: "Telefoningiz zaryadini to'ldirib, kayfiyatni o'zingiz bilan olib keling.",
-    izoh: "Vaqtlar taxminiy: tashkilotchilar aniqlashtiradi.",
     qadamlar: [
       { vaqt: "16:00", nomi: "Kutib olish va suratga tushish", matn: "Fotozona, archa yonida birinchi esdalik rasmlari." },
       { vaqt: "16:30", nomi: "Bayram dasturxoni", matn: "Diyeta ertadan boshlanadi." },
       { vaqt: "17:15", nomi: "Sahna ko'rinishlari", matn: "Uyda «yulduzlari» va kutilmagan iste'dodlar." },
       { vaqt: "18:00", nomi: "Konkurslar", matn: "Eng chaqqon, eng ijodkor va eng zo'rlar uchun sovg'alar." },
       { vaqt: "18:45", nomi: "Nominatsiyalar va taqdirlash", matn: "Yilning eng yaxshilarini birga tabriklaymiz." },
-      { vaqt: "19:30", nomi: "Raqs va o'yin-kulgi", matn: "Sirli Qorbobo sovg'alari, musiqa va raqs." }
+      { vaqt: "19:30", nomi: "Raqs va o'yin-kulgi", matn: "Sovg'alar, musiqa va raqs." }
     ]
   },
 
@@ -114,20 +135,13 @@ window.MATN = {
     xulosa: "Balki siz, balki jamoadoshimiz: kim taqdirlansa ham chin dildan tabriklang, chunki bu ham **mehnat**, ham **OMAD**."
   },
 
-  /* ---------- Sirli Qorbobo ---------- */
-  sirliQorbobo: {
-    sarlavha: "Sirli Qorbobo",
-    kirish: "Ismlarni har birini yangi qatordan yozing va «Juftlash»ni bosing. Hech kim o'ziga sovg'a olmaydi. Har bir quti bosilganda ochiladi.",
-    ismlar: ["Aziza", "Bekzod", "Dilnoza", "Jasur", "Malika", "Otabek", "Sardor", "Zarina"],
-    izoh: "Juftliklar faqat shu sahifada, hech qayerga yuborilmaydi."
-  },
-
   /* ---------- Tilaklar devori ----------
-     Bu tilaklar hammaga ko'rinadi. Odamlar saytda qo'shgan
-     tilaklar esa faqat o'z telefonida saqlanadi. */
+     Saytda yozilgan tilaklar serverda yig'iladi va hammaga ko'rinadi.
+     Pastdagi «royxat» esa doim ko'rinadigan namuna tilaklar. */
   tilaklar: {
     sarlavha: "Tilaklar devori",
     kirish: "Hamkasblarga Yangi yil tilagini qoldiring.",
+    izoh: "Tilagingiz hammaga ko'rinadi.",
     royxat: [
       { ism: "Kamola", matn: "Yangi yilda har bir loyiha o'z vaqtida va tabassum bilan topshirilsin!" },
       { ism: "Rustam", matn: "Rejalar bajarilsin, kofe tugamasin, ta'til uzoqroq bo'lsin." },

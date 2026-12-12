@@ -1,18 +1,19 @@
 # Korporativ Yangi yil kechasi 2027: taklifnoma sayti
 
-Jamoa uchun Yangi yil korporativi taklifnomasi: qizil fon, butun sahifa bo'ylab qor, harakatlanuvchi qahramonlar va chanada uchib o'tadigan Qorbobo.
+Uyda jamoasi uchun Yangi yil korporativi taklifnomasi: Uyda do'koni fonida ochiladigan taklifnoma konverti, qizil fon, butun sahifa bo'ylab qor, harakatlanuvchi qahramonlar va chanada uchib o'tadigan Qorbobo.
 
-**Sana:** 21-dekabr 2026, dushanba, 19:00
+**Sana:** 21-dekabr 2026, dushanba, 16:00 · **Joy:** Sulola restorani, Toshkent, Sag'bon 11-tor ko'chasi, 4
 
 ## Bo'limlar
 
+- Kirish: taklifnoma konverti, «Kirish» muhri, plastinkada musiqa
 - Bayramgacha teskari sanoq
-- Taklifnoma matni va kechada nimalar kutayotgani
+- Taklifnoma matni va to'lqin chetli mem-stikerlar (o'z rasmlaringizni `assets/memlar/` ga qo'yish mumkin)
 - Kecha dasturi
-- Nominatsiyalar (7 ta + «Yil qahramoni»)
-- Sirli Qorbobo juftliklarini tuzish
-- Tilaklar devori
-- Ishtirokni tasdiqlash formasi
+- Nominatsiyalar
+- Tilaklar devori (hammaga ko'rinadi)
+- Manzil va Yandex xarita
+- Ishtirokni tasdiqlash chiptasi (javoblar tashkilotchilarga yig'iladi)
 
 ## Matnlarni o'zgartirish
 
@@ -20,9 +21,9 @@ Saytdagi barcha so'zlar, nominatsiyalar, dastur va tilaklar **`matn.js`** faylid
 
 ## Texnik
 
-- `index.html` (dizayn va kod) + `matn.js` (matnlar): kutubxona va build kerak emas. Ikkalasi bir papkada turishi shart.
+- `index.html` (dizayn va kod) + `matn.js` (matnlar) + `assets/` (rasmlar, musiqa): kutubxona va build kerak emas.
 - Telefon va kompyuterda ishlaydi; animatsiyalar GPU orqali, qor bitta yengil canvas'da.
-- Tilaklar va ishtirok javoblari faqat har bir foydalanuvchining o'z brauzerida (localStorage) saqlanadi, serverga yuborilmaydi.
+- Tilaklar va ishtirok javoblari `server/api.js` (Node, kutubxonasiz) orqali serverda saqlanadi; o'rnatish: DEPLOY.md, 7-qadam. API ishlamasa, tilak mehmonning o'z brauzerida saqlanadi.
 
 ## O'z serverimizga joylash (subdomen)
 

@@ -2,7 +2,7 @@
 # Taklifnoma saytini yangilash (Ubuntu, /opt/taklifnoma). Ishga tushirish:
 #   bash /opt/taklifnoma/deploy/update.sh
 # Nima qiladi: git pull → matn.js tekshiruvi → index.html, matn.js va assets/ ni /var/www/taklifnoma ga ko'chirish → tekshiruv.
-# pm2, baza va boshqa saytlarga tegmaydi. Xato bo'lsa shu joyda to'xtaydi.
+# Faqat taklifnoma-api (pm2) qayta ishga tushadi; boshqa saytlarga tegmaydi. Xato bo'lsa shu joyda to'xtaydi.
 set -euo pipefail
 
 ROOT=/opt/taklifnoma
@@ -53,6 +53,12 @@ step "3/3 Nashr ($WEB_ROOT)"
 sudo rsync -a --delete --include='index.html' --include='matn.js' --include='assets/' --include='assets/**' --exclude='*' "$ROOT/" "$WEB_ROOT/"
 ok "index.html, matn.js va assets/ $WEB_ROOT ga ko'chirildi"
 
+if command -v pm2 >/dev/null 2>&1 && pm2 describe taklifnoma-api >/dev/null 2>&1; then
+  pm2 restart taklifnoma-api --update-env >/dev/null && ok "taklifnoma-api qayta ishga tushdi"
+else
+  warn "taklifnoma-api (pm2) topilmadi: tilaklar va javoblar saqlanmaydi. DEPLOY.md, 7-qadam"
+fi
+
 NGINX_SRC=$ROOT/deploy/nginx/$DOMAIN.conf
 NGINX_DST=/etc/nginx/sites-available/$DOMAIN.conf
 if [ -f "$NGINX_DST" ] && ! diff -q "$NGINX_SRC" "$NGINX_DST" >/dev/null; then
@@ -62,8 +68,11 @@ fi
 step "Tekshiruv"
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H "Host: $DOMAIN" http://192.168.52.50:8090/ || true)
 [ "$code" = 200 ] && ok "nginx (ichki) javob beryapti" || warn "nginx ichki javobi: $code → sudo nginx -t; sudo tail -n 30 /var/log/nginx/error.log"
-code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H "Host: $DOMAIN" http://192.168.52.50:8090/assets/eshik.webp || true)
-[ "$code" = 200 ] && ok "eshik rasmi (assets/eshik.webp) ochilyapti" || warn "assets/eshik.webp javobi: $code → ls -la $WEB_ROOT/assets"
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H "Host: $DOMAIN" http://192.168.52.50:8090/assets/uyda-dokon.jpg || true)
+[ "$code" = 200 ] && ok "kirish rasmi (assets/uyda-dokon.jpg) ochilyapti" || warn "assets/uyda-dokon.jpg javobi: $code → ls -la $WEB_ROOT/assets"
+sleep 1
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H "Host: $DOMAIN" http://192.168.52.50:8090/api/tilaklar || true)
+[ "$code" = 200 ] && ok "tilaklar API ishlayapti" || warn "/api/tilaklar javobi: $code → pm2 logs taklifnoma-api; nginx konfiguratsiyasi yangilanganmi (DEPLOY.md, 7-qadam)"
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://$DOMAIN/" || true)
 [ "$code" = 200 ] && ok "https://$DOMAIN ochilyapti" || warn "https://$DOMAIN javobi: $code (NPM Proxy Host va SSL: DEPLOY.md, 5-qadam)"
 printf '\nTayyor.\n'

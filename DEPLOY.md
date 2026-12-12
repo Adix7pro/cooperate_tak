@@ -128,6 +128,55 @@ curl -I https://uydataklifnoma.uydashop.uz
 
 ---
 
+## 7-qadam. Tilaklar va javoblar uchun API (bir marta)
+
+Tilaklar devoriga yozilganlar hammaga ko'rinishi va ishtirok javoblari sizda yig'ilishi uchun `server/api.js` kerak. U Node bilan ishlaydi, qo'shimcha kutubxona o'rnatilmaydi.
+
+```bash
+# 1) Port bo'shligini tekshiring: hech narsa chiqmasa, 3095 bo'sh
+ss -ltnp | grep 3095
+
+# 2) Ma'lumotlar papkasi (tilaklar.json va javoblar.json shu yerda turadi)
+sudo mkdir -p /var/lib/taklifnoma
+sudo chown adham:adham /var/lib/taklifnoma
+
+# 3) Tashkilotchi kaliti: chiqqan qatorni saqlab qo'ying, javoblarni ko'rish uchun kerak
+openssl rand -hex 16
+
+# 4) Ishga tushirish (KALIT o'rniga 3-qadamdagi qatorni qo'ying)
+PORT=3095 DATA_DIR=/var/lib/taklifnoma ADMIN_KEY=KALIT pm2 start /opt/taklifnoma/server/api.js --name taklifnoma-api
+pm2 save
+
+# 5) nginx'ga /api/ yo'lini qo'shish (repodagi yangi konfiguratsiya)
+sudo cp /opt/taklifnoma/deploy/nginx/uydataklifnoma.uydashop.uz.conf /etc/nginx/sites-available/
+sudo nginx -t && sudo systemctl reload nginx
+
+# 6) Tekshirish: {"items":[...]} chiqishi kerak
+curl -s -H "Host: uydataklifnoma.uydashop.uz" http://192.168.52.50:8090/api/tilaklar
+```
+
+Keyingi yangilashlarda `update.sh` API'ni o'zi qayta ishga tushiradi.
+
+### Javoblarni ko'rish
+
+Brauzerda oching (KALIT o'rniga o'z kalitingiz):
+
+- Ro'yxat va hisob: `https://uydataklifnoma.uydashop.uz/api/javoblar?kalit=KALIT`
+- Excel uchun: `https://uydataklifnoma.uydashop.uz/api/javoblar.csv?kalit=KALIT`
+
+Har bir odamning oxirgi javobi ko'rsatiladi (ismi bo'yicha). Kalitni faqat tashkilotchilar bilsin.
+
+### Nomaqbul tilakni o'chirish
+
+```bash
+# tilakning id raqamini topish
+curl -s -H "Host: uydataklifnoma.uydashop.uz" http://192.168.52.50:8090/api/tilaklar
+# o'chirish (ID va KALIT o'rniga)
+curl -s -X DELETE -H "Host: uydataklifnoma.uydashop.uz" "http://192.168.52.50:8090/api/tilaklar/ID?kalit=KALIT"
+```
+
+---
+
 ## Matnni o'zgartirish va yangilash
 
 Matnni **serverda emas, kompyuterda** o'zgartiring (aks holda keyingi yangilash to'xtab qoladi):
@@ -157,3 +206,4 @@ Skript `matn.js` da qo'shtirnoq yoki vergul xatosi bo'lsa, saytni yangilamaydi v
 | Boshqa sayt ochilyapti | `server_name` noto'g'ri yoki `sites-enabled` ga ulanmagan: 4-qadam |
 | Sayt tepasida «matn.js topilmadi» | `matn.js` da xato: kompyuterda tuzatib, qayta push qiling |
 | Sertifikat xatosi | NPM → SSL yorlig'i: sertifikatni qayta so'rang (5-qadam) |
+| Tilak yonida «(faqat sizda)» chiqyapti | API ishlamayapti: `pm2 logs taklifnoma-api`, nginx'da `/api/` borligini tekshiring (7-qadam) |
