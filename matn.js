@@ -86,13 +86,7 @@ window.MATN = {
     variantlar: { ha: "Albatta", balki: "Ehtimol", yoq: "Afsus, yo'q" },
     tugma: "Yuborish",
     muhr: { ha: "KUTAMIZ!", balki: "O'YLAB KO'RING", yoq: "AFSUS" },   // chiptaga bosiladigan muhr
-    yuborildi: "Javobingiz tashkilotchilarga yetib bordi.",
-    yuborilmadi: "Internet yoki server bilan muammo: javob faqat shu telefonda saqlandi, tashkilotchiga ham ayting.",
-    javoblar: {
-      ha: "Ajoyib! Sizni kutamiz.",
-      balki: "Tushunarli, 18-dekabrgacha aniq javob bering.",
-      yoq: "Afsus! Keyingi bayramda albatta ko'rishamiz."
-    }
+    tabrik: "Kirib kelayotgan yangi yilingiz bilan!"   // javob yuborilgach chiqadigan yozuv (har qanday javobda bir xil)
   },
 
   /* ---------- Teskari sanoq ---------- */

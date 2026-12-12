@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#8a0b13">
 <title>Yangi yil korporativi 2026</title>
 <meta name="claude:search" content="Uyda kompaniyasining Yangi yil korporativi uchun taklifnoma-sayt: do'kon fonida taklifnoma konverti ochilib saytga kiradi, plastinkada musiqa, qor va shamol. Teskari sanoq, to'lqin chetli mem-stikerlar, kecha dasturi, nominatsiyalar, hammaga ko'rinadigan tilaklar devori, Sulola restorani xaritasi va chipta ko'rinishidagi ishtirokni tasdiqlash. New Year office party invitation website with entrance door, music player, Secret Santa.">
@@ -20,8 +20,8 @@
    LAYOUT hero: title and countdown top-left over red sky, tree right, characters on the snow; phone: title, then scene */
 :root{color-scheme:dark;--bg:#b5121b;--bg2:#9c0f17;--deep:#7a0a11;--ink:#fff;--mute:#ffd9d9;--gold:#ffd166;--pine:#1f7a4d;--line:rgba(255,255,255,.22);--card:rgba(255,255,255,.09)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;overflow-x:clip;max-width:100%;touch-action:manipulation}
 h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4.2vw,46px);margin-bottom:12px}
 h3{font-size:18px;line-height:1.2}
@@ -138,6 +138,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .feat p{color:var(--mute);margin:8px auto 0;font-size:15px;max-width:34ch}
 /* ---- kirish: Uyda do'koni oldida taklifnoma konverti (sayt ranglarida) ---- */
 body.locked{overflow:hidden}
+/* Yengil rejim (telefon): SVG ichidagi doimiy animatsiyalar va xiralashtirish o'chadi, ekrandan tashqaridagi animatsiyalar to'xtaydi */
+.lite .hcard{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(92,6,12,.9)}
+.lite .bulb,.lite #flyer .leg,.lite .lid,.lite .steam,.lite .arm,.lite .flame,.lite #door .sarm,.lite #door .marm,.lite #door .mhead,.lite #door .shead,.lite .pal g{animation:none}
+.lite .tstage .ph{transition:none}
+.paused,.paused *{animation-play-state:paused!important}
+.lite #flyer.away{visibility:hidden;animation-play-state:paused}
+@media(max-width:820px){input,textarea,select{font-size:16px!important}}
 #door{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;overflow:hidden;background:#1a0607;transition:opacity .7s,background .3s;--ew:min(80vw,50vh,440px);--eh:calc(var(--ew) * .8);--tb:16vh}
 #door .bgb{position:absolute;top:-40px;left:-40px;right:-40px;bottom:-40px;background:#5c060c url(assets/uyda-dokon.jpg) 50% 30%/cover no-repeat;filter:blur(16px) brightness(.6) saturate(1.25)}
 #door .bg{position:absolute;top:0;left:0;right:0;bottom:0;background:url(assets/uyda-dokon.jpg) 50% 18%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 78%,transparent 95%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 78%,transparent 95%)}
@@ -691,6 +698,11 @@ $('#sched').innerHTML=list(get('dastur.qadamlar')).map(q=>`<li><time>${esc(q.vaq
 $('#foot').innerHTML=list(M.pastki).map(t=>`<span>${fmt(t)}</span>`).join('')+'<a href="#top">Yuqoriga</a>';
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small=Math.min(innerWidth,screen.width||innerWidth)<700;
+const lite=small||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+if(lite)document.documentElement.classList.add('lite');
+/* telefonda barmoq bilan kattalashtirish (iOS user-scalable=no ni e'tiborsiz qoldiradi) */
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 
 /* ---------- Qishki sahna: Uyda foni ustida qor, haqiqiyroq archalar (bir marta chiziladi) ---------- */
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -775,9 +787,9 @@ const cv=$('#snow'),cx=cv.getContext('2d'),hero=$('.hero');
 const DPR=small?1:Math.min(window.devicePixelRatio||1,1.5);
 let W=0,H=0,flakes=[],sparks=[],running=!document.hidden;
 const makeFlake=y=>({x:Math.random()*W,y:y===undefined?Math.random()*H:y,r:Math.random()*2.3+.8,v:Math.random()*.7+.35,p:Math.random()*6.28,o:Math.random()*.5+.5});
-const size=()=>{const w=innerWidth,h=innerHeight;if(w===W&&Math.abs(h-H)<120&&flakes.length)return;W=w;H=h;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);const n=Math.min(small?70:130,Math.round(W*H/(small?6500:10000)));while(flakes.length<n)flakes.push(makeFlake());flakes.length=n};
+const size=()=>{const w=innerWidth,h=innerHeight;if(w===W&&Math.abs(h-H)<120&&flakes.length)return;W=w;H=h;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);const n=Math.min(small?45:lite?80:130,Math.round(W*H/(small?8000:10000)));while(flakes.length<n)flakes.push(makeFlake());flakes.length=n};
 size();addEventListener('resize',size);
-const fire=(x,y)=>{if(reduce)return;const hue=[45,0,140,200,330][Math.floor(Math.random()*5)];const n=small?40:60;for(let i=0;i<n;i++){const a=i/n*6.283,sp=Math.random()*3+1.6;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:`hsl(${hue+Math.random()*20},100%,70%)`})}if(sparks.length>500)sparks.splice(0,sparks.length-500)};
+const fire=(x,y)=>{if(reduce)return;const hue=[45,0,140,200,330][Math.floor(Math.random()*5)];const n=small?26:lite?40:60;for(let i=0;i<n;i++){const a=i/n*6.283,sp=Math.random()*3+1.6;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:`hsl(${hue+Math.random()*20},100%,70%)`})}if(sparks.length>500)sparks.splice(0,sparks.length-500)};
 let last=0;
 /* Ora-sira qorli shamol: 2.5 soniya davomida qor yonga suriladi va havoda oq chiziqlar o'tadi */
 let gustAt=performance.now()+7000+Math.random()*6000,gustT0=0,gustStr=0,wind=0;const streaks=[];
@@ -1002,8 +1014,8 @@ try{const r=JSON.parse(localStorage.getItem(RK));if(r){const g=document.querySel
 $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={go:document.querySelector('input[name=go]:checked').value};
  try{localStorage.setItem(RK,JSON.stringify(r))}catch(err){}
  const btn=e.submitter||$('#rsvpForm button');btn.disabled=true;
- const show=sent=>{const msg=get('ishtirok.javoblar.'+r.go)||'';const ok=$('#ok');
-  ok.textContent=msg+' '+(sent?get('ishtirok.yuborildi'):get('ishtirok.yuborilmadi'));ok.classList.add('show');
+ const show=()=>{const ok=$('#ok');
+  ok.textContent=get('ishtirok.tabrik')||'';ok.classList.add('show');
   const st=$('#stamp');st.textContent=get('ishtirok.muhr.'+r.go)||'';st.classList.remove('on');void st.offsetWidth;st.classList.add('on');
   if(r.go==='ha')salute()};
  fetch(API+'javob',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({javob:r.go,qurilma:dev})})
@@ -1129,6 +1141,14 @@ $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={go:docu
   if(c&&b.classList.contains('adel')){if(!confirm("Bu fayl butunlay o'chiriladi. Davom etasizmi?"))return;af('rasmlar/'+c.dataset.id,{method:'DELETE'}).then(()=>{window.reloadTree();panel()}).catch(fail);return}
   const w=b.closest('[data-wid]');
   if(w&&b.classList.contains('wdel')){if(!confirm("Tilak o'chirilsinmi?"))return;af('tilaklar/'+w.dataset.wid,{method:'DELETE'}).then(()=>{loadWishes();panel()}).catch(fail)}});
+}
+
+
+/* ---------- Ekrandan tashqaridagi animatsiyalarni to'xtatish (qotmasin) ---------- */
+if('IntersectionObserver' in window){
+ const watch=(el,onChange)=>{if(el)new IntersectionObserver(es=>es.forEach(e=>onChange(e.isIntersecting)),{rootMargin:'120px'}).observe(el)};
+ for(const sel of ['.hero','#archa','#taklif','#rsvp','#sanoq'])watch(document.querySelector(sel),v=>document.querySelector(sel).classList.toggle('paused',!v));
+ if(lite)watch(document.querySelector('.hero'),v=>$('#flyer').classList.toggle('away',!v));
 }
 
 }
