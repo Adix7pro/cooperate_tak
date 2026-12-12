@@ -19,6 +19,7 @@ window.MATN = {
 
   /* ---------- Kirish (konvert) ---------- */
   kirishTugma: "Kirish",                           // konvert muhridagi tugma
+  tumanYozuvi: "Tumanni barmog'ingiz bilan arting",   // kirishdagi tuman ustidagi ko'rsatma
 
   /* ---------- Bosh ekran ---------- */
   sahifaNomi: "Yangi yil korporativi 2026",        // brauzer yorlig'idagi nom
