@@ -48,6 +48,25 @@ window.MATN = {
   bayramVaqti: "2026-12-21 16:00",                 // teskari sanoq shu vaqtgacha (YYYY-OO-KK SS:DD)
   qorboboGapi: "Xo-xo-xo! Yangi yil muborak!",     // uchayotgan Qorbobo bosilganda
 
+  /* ---------- Archa va idish-tovoq qahramonlar ----------
+     Archadagi bezak yoki pastdagi choynak, qozon va boshqalar bosilganda
+     shu ro'yxatdan tasodifiy tabrik chiqadi. Xohlagancha qo'shing. */
+  archaYozuvi: "Archadagi idishlarni va pastdagi qahramonlarni bosing: tabrik chiqadi!",
+  tabriklar: [
+    "Yangi yil muborak! Uyingiz to'kin, dasturxoningiz fayzli bo'lsin!",
+    "2027-yil omad, baraka va quvonch olib kelsin!",
+    "Choynagingiz doim issiq, piyolangiz doim to'la bo'lsin!",
+    "Qozoningiz qaynab, oilangiz jam bo'lsin!",
+    "Yangi yilda rejalaringiz amalga oshsin!",
+    "Har kuningiz bayramdek quvnoq o'tsin!",
+    "Sog'lik, tinchlik va katta mukofotlar tilaymiz!",
+    "Jamoamiz yanada ahil, savdolarimiz yanada baland bo'lsin!",
+    "Yangi yilda faqat yaxshi xabarlar eshiting!",
+    "Dasturxoningizdan baraka, yuzingizdan tabassum arimasin!",
+    "Uyda bilan har bir uyga fayz kirsin!",
+    "Kelasi yil bundan ham zo'r bo'lsin. Yangi yil muborak!"
+  ],
+
   /* ---------- Musiqa (tepadagi plastinka) ----------
      O'z qo'shig'ingizni qo'yish:
        1) mp3 faylni loyihadagi  assets  papkasiga tashlang,
@@ -98,7 +117,7 @@ window.MATN = {
            Bo'sh qolsa ( rasm: "" ), chizilgan stiker chiqadi.
            Rasm kvadrat bo'lgani yaxshi; chetlari o'zi to'lqin shaklida kesiladi. */
   imkoniyatlar: [
-    { belgi: "dasturxon", rasm: "", stiker: ["DIYETA", "1-YANVARDAN"], nomi: "Bayram dasturxoni", matn: "Diyeta endi ertadan! Mazzali dasturxon sizni kutmoqda." },
+    { belgi: "dasturxon", rasm: "assets/memlar/dasturxon.jpg", stiker: ["DIYETA", "1-YANVARDAN"], nomi: "Bayram dasturxoni", matn: "Diyeta endi ertadan! Mazzali dasturxon sizni kutmoqda." },
     { belgi: "oyin", rasm: "", stiker: ["wow", "juda bayram", "hisobot yo'q"], nomi: "O'yin-kulgi", matn: "Bir kun hisobotlarsiz, faqat o'yin-kulgi: o'ynab qoling! Yilda bir marta hammani ko'rib, tanishib oling: bunday imkoniyat yana kelasi yil bo'ladi." },
     { belgi: "sahna", rasm: "", stiker: ["SAHNADA", "UYDA YULDUZI"], nomi: "Bayram sahna ko'rinishlari", matn: "Sahnada Uyda «yulduzlari» chiqadi. Kim kutilmagan iste'dodini ko'rsatadi, buni faqat kechaning o'zida bilasiz. Telefoningiz zaryadini oldindan to'ldirib keling!" },
     { belgi: "konkurs", rasm: "", stiker: ["KIM ENG ZO'R?", "MEN"], nomi: "Konkurslar", matn: "Kim eng chaqqon, kim eng ijodkor, kim eng zo'ri? Faol qatnashganlarni yoqimli sovg'alar kutmoqda." },

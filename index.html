@@ -39,9 +39,28 @@ nav .links::-webkit-scrollbar{display:none}
 nav .links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 0;white-space:nowrap}
 nav .links a:hover{color:var(--gold)}
 .navbtn{min-height:40px!important;padding:0 16px!important;font-size:14px!important}
-.hero{position:relative;min-height:calc(100vh - 60px);min-height:min(calc(100svh - 60px),880px);overflow:hidden;background:radial-gradient(120% 80% at 70% 100%,#e0303a 0%,#b5121b 45%,#6e0810 100%)}
+.hero{position:relative;min-height:calc(100vh - 60px);min-height:min(calc(100svh - 60px),880px);overflow:hidden;background:#5c060c}
+/* kirishdagi kabi Uyda do'koni foni, matn o'qilishi uchun qizil soya bilan */
+.hero .hbg{position:absolute;top:0;left:0;right:0;bottom:0;background:url(assets/uyda-dokon.jpg) 50% 15%/cover no-repeat}
+.hero .hbg::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(70,4,9,.78) 0%,rgba(92,6,12,.45) 45%,rgba(92,6,12,.18) 75%,rgba(92,6,12,.3)),linear-gradient(180deg,rgba(60,4,8,.25),rgba(92,6,12,.1) 40%,rgba(92,6,12,0) 60%)}
+.hcard{background:rgba(92,6,12,.84);border:1.5px solid rgba(255,209,102,.6);border-radius:26px;padding:clamp(20px,3vw,36px);box-shadow:0 18px 40px rgba(30,2,5,.45)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hcard{background:rgba(92,6,12,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+.hcard h1{text-shadow:0 3px 0 rgba(40,2,5,.45)}
+.hcard .when,.hcard .addr{text-shadow:0 1px 0 rgba(40,2,5,.6)}
+.thint{position:absolute;z-index:4;right:max(3vw,12px);top:18px;background:#fff8ee;color:#7a0a11;font:800 13px/1.3 Manrope,sans-serif;padding:8px 12px;border-radius:14px;border:2px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.25);max-width:230px;animation:bob 2.2s ease-in-out infinite;pointer-events:none}
+.orn{cursor:pointer}
+.ground svg{pointer-events:auto;cursor:pointer}
+.greet{position:absolute;z-index:7;width:max-content;max-width:min(72vw,270px);background:#fff8ee;color:#7a0a11;font:800 15px/1.3 Manrope,sans-serif;padding:10px 14px;border-radius:16px;border:2px solid var(--gold);box-shadow:0 10px 24px rgba(0,0,0,.3);text-align:center;pointer-events:none;transform:translate(-50%,-100%);animation:greet 3.2s ease forwards}
+.greet::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+@keyframes greet{0%{opacity:0;transform:translate(-50%,-70%) scale(.6)}10%{opacity:1;transform:translate(-50%,-100%) scale(1.06)}16%{transform:translate(-50%,-100%) scale(1)}80%{opacity:1;transform:translate(-50%,-115%)}100%{opacity:0;transform:translate(-50%,-160%)}}
+.lid{transform-box:fill-box;transform-origin:50% 100%;animation:lid 1.8s ease-in-out infinite}
+@keyframes lid{0%,55%,100%{transform:translateY(0) rotate(0)}65%{transform:translateY(-9px) rotate(-7deg)}75%{transform:translateY(0) rotate(0)}82%{transform:translateY(-5px) rotate(5deg)}90%{transform:translateY(0)}}
+.steam{animation:steam 2.4s ease-in-out infinite}
+.steam:nth-of-type(2){animation-delay:-.8s}
+.steam:nth-of-type(3){animation-delay:-1.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-14px)}}
 .hero .scene{position:absolute;top:0;left:0;width:100%;height:100%}
-.hero .copy{position:relative;z-index:3;padding:clamp(30px,5vw,70px) max(5vw,16px) clamp(130px,17vh,180px);max-width:680px}
+.hero .copy{position:relative;z-index:3;padding:clamp(24px,4vw,56px) max(5vw,16px) clamp(150px,20vh,200px);max-width:700px}
 .hero h1{font-size:clamp(34px,5.4vw,66px)}
 .hero h1 .gold{color:var(--gold)}
 .sub{font:600 clamp(16px,1.6vw,19px)/1.4 Manrope,sans-serif;margin:14px 0 4px}
@@ -102,7 +121,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .wvi svg,.wvi img{width:100%;height:100%;display:block;object-fit:cover}
 .wvi .mt{position:absolute;left:6%;right:6%;text-align:center;font:400 clamp(15px,2.3vw,23px)/1.05 Anton,Impact,"Arial Black",sans-serif;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 2px 0 #000,0 -2px 0 #000,2px 0 0 #000,-2px 0 0 #000}
 .wvi .mt.t{top:9%}
-.wvi .mt.b{bottom:9%}
+.wvi .mt.b{bottom:8%}
+.wvi img+.mt.b{bottom:0;left:0;right:0;padding:16% 6% 9%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .feat p{color:var(--mute);margin:8px auto 0;font-size:15px;max-width:34ch}
 /* ---- kirish: Uyda do'koni oldida taklifnoma konverti (sayt ranglarida) ---- */
 body.locked{overflow:hidden}
@@ -336,7 +356,10 @@ footer .wrap{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-bet
 @media(max-width:600px){
 .hero{min-height:0;padding-bottom:300px}
 .hero .scene{top:auto;bottom:0;height:330px}
-.hero .copy{padding-top:24px;padding-bottom:20px}
+.hero .copy{padding-top:18px;padding-bottom:20px}
+.thint{top:auto;bottom:272px;right:auto;left:10px;font-size:11.5px;max-width:170px;padding:6px 10px}
+.hero .hbg{top:auto;height:400px;background-position:50% 0;background-size:auto 100%}
+.hero .hbg::before{content:"";position:absolute;left:0;right:0;top:0;height:90px;z-index:1;background:linear-gradient(#5c060c,rgba(92,6,12,0))}
 .count div{min-width:0;flex:1}
 .feat p{font-size:13.5px}
 .feat h3{font-size:15px}
@@ -352,7 +375,7 @@ nav .links{order:3;width:100%}
 .aw h3{font-size:14px}
 .seal{width:64px;height:64px}
 }
-@media(prefers-reduced-motion:reduce){#door .bokeh,#door .fhint svg,.tag,.choice svg,.ch,.walk,.arm,#flyer,#flyer svg,.bulb,#door .enter,#door .tassel,.pal svg,.pal g,.flame{animation:none}#flyer{display:none}#door .env,#door .flap,#door .letter{transition:none}}
+@media(prefers-reduced-motion:reduce){.lid,.steam,.thint,.greet,#door .bokeh,#door .fhint svg,.tag,.choice svg,.ch,.walk,.arm,#flyer,#flyer svg,.bulb,#door .enter,#door .tassel,.pal svg,.pal g,.flame{animation:none}#flyer{display:none}#door .env,#door .flap,#door .letter{transition:none}}
 </style>
 </head>
 <body>
@@ -389,14 +412,16 @@ nav .links{order:3;width:100%}
 <nav><b>Yangi yil <i>2026</i></b><button class="vinyl" id="vinyl" type="button" aria-label="Musiqani yoqish yoki o'chirish" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#2b140c"/><g class="disc"><circle cx="23" cy="23" r="19" fill="#111"/><circle cx="23" cy="23" r="15.5" fill="none" stroke="#333" stroke-width=".8"/><circle cx="23" cy="23" r="12.5" fill="none" stroke="#333" stroke-width=".8"/><path d="M12 15a14 14 0 0 1 8-6" stroke="#666" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="23" cy="23" r="7" fill="#c8102e"/><path d="M23 18.5l1.3 2.8 3 .3-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.3z" fill="#ffd166"/><circle cx="23" cy="23" r="1.2" fill="#111"/></g><g class="arm2"><path d="M40 6L30 22" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="6" r="3" fill="#ffd166"/><rect x="27.5" y="20.5" width="5" height="4" rx="1" fill="#ffd166" transform="rotate(-30 30 22.5)"/></g></svg></button><a class="btn navbtn" href="#rsvp">Kelaman!</a><div class="links"><a href="#taklif">Taklifnoma</a><a href="#dastur">Dastur</a><a href="#nominatsiya">Nominatsiyalar</a><a href="#xarita">Manzil</a><a href="#tilak">Tilaklar</a><a href="#rsvp">Ishtirok</a></div></nav>
 
 <header class="hero" id="top">
+  <div class="hbg" aria-hidden="true"></div>
   <svg class="scene" id="scene" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <div class="copy">
+  <div class="copy"><div class="hcard">
     <h1><span data-t="sarlavha"></span> <span class="gold" data-t="sarlavhaOltin"></span></h1>
     <p class="sub" data-t="kichikSarlavha"></p>
     <p class="when" data-t="sanaMatni"></p>
     <p class="addr" data-t="manzil"></p>
     <div class="cta"><a class="btn" href="#rsvp" data-t="tugmaIshtirok"></a><a class="btn ghost" href="#xarita" data-t="xarita.tugmaKorish"></a></div>
-      </div>
+  </div></div>
+  <div class="thint" data-t="archaYozuvi"></div>
   <div class="ground" id="ground" aria-hidden="true"></div>
 </header>
 
@@ -553,8 +578,8 @@ const bgs={dasturxon:'#ffd166',oyin:'#56c2e6',sahna:'#1d3557',konkurs:'#2f8f5b',
 const sticker=f=>{const k=art[f.belgi]?f.belgi:'konkurs',id='stk'+(++stkN),c=list(f.stiker);
  let cap='';
  if(k==='oyin'){const pos=[[52,44,-10,'#ff2fd0'],[150,150,8,'#7CFC00'],[60,186,-4,'#ffe600']];cap=c.slice(0,3).map((t,i)=>'<text x="'+pos[i][0]+'" y="'+pos[i][1]+'" transform="rotate('+pos[i][2]+' '+pos[i][0]+' '+pos[i][1]+')" text-anchor="middle" font-family="Comic Sans MS,Comic Neue,Chalkboard SE,cursive" font-weight="700" font-size="19" fill="'+pos[i][3]+'" stroke="#000" stroke-width="3" paint-order="stroke">'+esc(t)+'</text>').join('')}
- else cap=memeTxt(c[0],36)+memeTxt(c[1],190);
- const inner=f.rasm?'<img src="'+esc(f.rasm)+'" alt="" loading="lazy">'+(c[0]?'<span class="mt t">'+esc(c[0])+'</span>':'')+(c[1]?'<span class="mt b">'+esc(c[1])+'</span>':''):'<svg viewBox="-18 -18 236 236" aria-hidden="true"><rect x="-18" y="-18" width="236" height="236" fill="'+bgs[k]+'"/>'+art[k]+cap+'</svg>';
+ else cap=memeTxt(c[0],172)+memeTxt(c[1],202);
+ const inner=f.rasm?'<img src="'+esc(f.rasm)+'" alt="" loading="lazy">'+(c.length?'<span class="mt b">'+c.slice(0,2).map(esc).join('<br>')+'</span>':''):'<svg viewBox="-18 -18 236 236" aria-hidden="true"><rect x="-18" y="-18" width="236" height="236" fill="'+bgs[k]+'"/>'+art[k]+cap+'</svg>';
  return '<div class="stkw"><div class="wv"><div class="wvi">'+inner+'</div></div></div>'};
 /* to'lqin chet: yumaloq kvadrat atrofida 18 ta to'lqin */
 {let d='';const N=180;for(let i=0;i<=N;i++){const a=i/N*6.2832,c=Math.cos(a),sn=Math.sin(a),base=1/Math.pow(Math.pow(Math.abs(c),4)+Math.pow(Math.abs(sn),4),.25),rr=.455*base*(1+.035*Math.sin(18*a))*.985;d+=(i?'L':'M')+(.5+c*rr).toFixed(4)+' '+(.5+sn*rr).toFixed(4)}$('#wavyPath').setAttribute('d',d+'Z')}
@@ -564,68 +589,61 @@ $('#foot').innerHTML=list(M.pastki).map(t=>`<span>${fmt(t)}</span>`).join('')+'<
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small=Math.min(innerWidth,screen.width||innerWidth)<700;
 
-/* ---------- Static winter scene (drawn once, never animated) ---------- */
+/* ---------- Qishki sahna: Uyda foni ustida qor, haqiqiyroq archalar (bir marta chiziladi) ---------- */
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const tree=(x,y,h,c1,c2,snow)=>{const w=h*.46;let g='';for(let i=0;i<4;i++){const ty=y-h+i*h*.2,tw=w*(.45+i*.2),bh=h*.34;g+=`<path d="M${x} ${ty}L${x+tw} ${ty+bh}H${x-tw}Z" fill="${c1}"/><path d="M${x} ${ty}L${x+tw} ${ty+bh}H${x}Z" fill="${c2}"/>`;if(snow)g+=`<path d="M${x} ${ty}L${x+tw*.35} ${ty+bh*.35}Q${x} ${ty+bh*.45} ${x-tw*.35} ${ty+bh*.35}Z" fill="#fff" opacity=".9"/>`}return g+`<rect x="${x-h*.03}" y="${y-h*.08}" width="${h*.06}" height="${h*.1}" fill="#4a2a1a"/>`};
-let s='<defs><radialGradient id="moon"><stop offset="0" stop-color="#fff6e0"/><stop offset=".5" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6dede"/></linearGradient><linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf1f1"/><stop offset="1" stop-color="#efcfd0"/></linearGradient></defs>';
-for(let i=0;i<60;i++)s+=`<circle cx="${(rnd()*1440).toFixed(0)}" cy="${(rnd()*420).toFixed(0)}" r="${(rnd()*1.5+.5).toFixed(1)}" fill="#fff" opacity="${(rnd()*.5+.25).toFixed(2)}"/>`;
-s+='<circle cx="1190" cy="150" r="150" fill="url(#moon)"/><circle cx="1190" cy="150" r="48" fill="#fff4dc"/><circle cx="1176" cy="140" r="9" fill="#f3dcc0"/><circle cx="1205" cy="166" r="6" fill="#f3dcc0"/>';
-s+='<path d="M0 540Q240 450 520 520T1060 500T1440 480V860H0Z" fill="#8f0e17"/>';
-seed=11;for(let i=0;i<24;i++){const x=rnd()*1480-20;s+=tree(x,545-Math.sin(x/300)*30+rnd()*20,70+rnd()*60,'#7a0a11','#6a0810',false)}
-s+='<path d="M0 640Q300 575 640 635T1440 605V860H0Z" fill="url(#hillG)"/>';
-seed=23;for(let i=0;i<16;i++){const x=rnd()*1480-20;if(x>800&&x<1250)continue;s+=tree(x,650+rnd()*20,110+rnd()*80,'#1f7a4d','#17603c',true)}
-const bx=1020,by=790,bh=520;s+=`<circle cx="${bx}" cy="${by-bh*.45}" r="320" fill="url(#glow)"/>`+tree(bx,by,bh,'#1f7a4d','#165e3d',true);
-seed=5;const cols=['#e0202b','#ffd166','#ffffff','#ff8a5b'];
-for(let i=0;i<4;i++){const ty=by-bh+i*bh*.2,bh2=bh*.34,tw=bh*.46*(.45+i*.2);for(let k=0;k<5+i*2;k++){const yy=ty+bh2*(.45+rnd()*.5),half=tw*((yy-ty)/bh2)*.85,xx=bx-half+rnd()*half*2;s+=`<circle cx="${xx.toFixed(0)}" cy="${yy.toFixed(0)}" r="${(7+rnd()*6).toFixed(0)}" fill="${cols[k%4]}"/><circle cx="${(xx-3).toFixed(0)}" cy="${(yy-3).toFixed(0)}" r="3" fill="#fff" opacity=".6"/>`}}
-for(let i=0;i<5;i++){const y0=by-bh+bh*.18+i*bh*.17,w0=bh*.46*(.3+i*.18);for(let k=0;k<=10;k++){const t=k/10,x=bx-w0+t*w0*2,y=y0+Math.sin(t*Math.PI)*28+t*20;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="9" fill="#ffd166" opacity=".25"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="4.5" fill="#fff6d0"/>`}}
-s+=`<path d="M${bx} ${by-bh-34}l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#ffd166"/>`;
-s+='<path d="M0 760Q360 720 720 770T1440 740V860H0Z" fill="url(#snowG)"/>';
+const f1=v=>v.toFixed(1);
+/* Archa: pastdan yuqoriga 7 qavat igna-shox, har biri chetlari tishli, soyali va qorli */
+const rtree=(x,y,h,o={})=>{const tiers=o.t||7,w=h*.4,top=y-h,bot=y-h*.11,step=(bot-top)/(tiers+.5);let g='';
+ g+='<path d="M'+f1(x-h*.03)+' '+f1(bot-4)+'h'+f1(h*.06)+'l'+f1(h*.012)+' '+f1(y-bot+4)+'h'+f1(-h*.084)+'z" fill="#4a2c18"/>';
+ for(let i=tiers-1;i>=0;i--){const ay=top+i*step*.98,th=step*2.05,by=ay+th,half=w*Math.min(1,(by-top)/(bot-top))*(.92+rnd()*.1),n=Math.max(6,Math.round(half/(h*.035)));
+  let p='M'+f1(x)+' '+f1(ay)+'Q'+f1(x+half*.55)+' '+f1(ay+th*.55)+' '+f1(x+half)+' '+f1(by);const tips=[];
+  for(let k=1;k<=n;k++){const px=x+half-2*half*k/n,tip=k%2===0;const py=tip?by+th*(.02+rnd()*.06):by-th*(.1+rnd()*.08);p+='L'+f1(px)+' '+f1(py);if(tip)tips.push([px,py])}
+  p+='Q'+f1(x-half*.55)+' '+f1(ay+th*.55)+' '+f1(x)+' '+f1(ay)+'Z';
+  g+='<path d="'+p+'" fill="#06231a" opacity=".45" transform="translate(0 '+f1(th*.08)+')"/><path d="'+p+'" fill="url(#tg'+(o.far?'f':'')+')"/>';
+  for(let k=0;k<Math.round(n*.9);k++){const t=.25+rnd()*.7,sx=x+(rnd()*2-1)*half*t*.85,sy=ay+th*t*.95;g+='<path d="M'+f1(sx)+' '+f1(sy)+'l'+f1((sx<x?-1:1)*h*.02)+' '+f1(h*.012)+'" stroke="'+(sx<x?'#0b3a24':'#3fae6a')+'" stroke-width="'+f1(Math.max(1,h*.004))+'" opacity=".55"/>'}
+  if(o.snow){g+='<path d="M'+f1(x)+' '+f1(ay+1)+'Q'+f1(x-half*.3)+' '+f1(ay+th*.32)+' '+f1(x-half*.62)+' '+f1(ay+th*.6)+'Q'+f1(x-half*.38)+' '+f1(ay+th*.5)+' '+f1(x-half*.15)+' '+f1(ay+th*.56)+'Q'+f1(x+half*.1)+' '+f1(ay+th*.42)+' '+f1(x+half*.32)+' '+f1(ay+th*.48)+'Q'+f1(x+half*.18)+' '+f1(ay+th*.25)+' '+f1(x)+' '+f1(ay+1)+'Z" fill="#fff" opacity=".93"/>';
+   for(const [px,py] of tips)if(rnd()<.55)g+='<ellipse cx="'+f1(px)+'" cy="'+f1(py-th*.07)+'" rx="'+f1(half/n*1.05)+'" ry="'+f1(th*.05)+'" fill="#fff" opacity=".9"/>'}}
+ return g};
+let s='<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#0c3a25"/><stop offset=".42" stop-color="#1b6a40"/><stop offset=".7" stop-color="#2a8a52"/><stop offset="1" stop-color="#11502f"/></linearGradient><linearGradient id="tgf" x1="0" x2="1"><stop offset="0" stop-color="#3d6b5a"/><stop offset=".6" stop-color="#5f8f7c"/><stop offset="1" stop-color="#46705f"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".5"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eadfe4"/></linearGradient><linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1f3" stop-opacity=".95"/><stop offset="1" stop-color="#e3d6dc"/></linearGradient></defs>';
+s+='<path d="M0 655Q300 600 640 645T1440 615V860H0Z" fill="url(#hillG)"/>';
+seed=11;for(let i=0;i<14;i++){const x=rnd()*1480-20;if(x>840&&x<1290)continue;s+=rtree(x,662-Math.sin(x/260)*12+rnd()*10,110+rnd()*70,{far:true,snow:true,t:5})}
+seed=23;for(let i=0;i<9;i++){const x=rnd()*1480-20;if(x>760&&x<1330)continue;s+=rtree(x,730+rnd()*24,170+rnd()*110,{snow:true})}
+const bx=1060,by=800,bh=580;s+='<circle cx="'+bx+'" cy="'+(by-bh*.45)+'" r="340" fill="url(#glow)"/>'+rtree(bx,by,bh,{snow:true,t:7});
+/* archadagi chiroqlar */
+for(let i=0;i<5;i++){const y0=by-bh+bh*.2+i*bh*.155,w0=bh*.4*(.25+i*.17);for(let k=0;k<=10;k++){const t=k/10,x=bx-w0+t*w0*2,y=y0+Math.sin(t*Math.PI)*26+t*18;s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="9" fill="#ffd166" opacity=".25"/><circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="4" fill="#fff6d0"/>'}}
+/* archadagi bezaklar: Uyda'da sotiladigan idish-tovoq (bosilsa tabrik chiqadi) */
+const P='#1e5bb8';
+const orn={
+ piyola:(x,y,k)=>'<path d="M'+(x-13*k)+' '+y+'h'+26*k+'q-2 '+15*k+' -'+13*k+' '+16*k+'q-'+11*k+' -1 -'+13*k+' -'+16*k+'z" fill="#fff" stroke="'+P+'" stroke-width="'+1.6*k+'"/><path d="M'+(x-12*k)+' '+(y+3*k)+'h'+24*k+'" stroke="'+P+'" stroke-width="'+2.4*k+'"/><circle cx="'+x+'" cy="'+(y+9*k)+'" r="'+2.4*k+'" fill="'+P+'"/>',
+ likopcha:(x,y,k)=>'<circle cx="'+x+'" cy="'+(y+12*k)+'" r="'+13*k+'" fill="#fff" stroke="#e0a92e" stroke-width="'+2*k+'"/><circle cx="'+x+'" cy="'+(y+12*k)+'" r="'+8*k+'" fill="none" stroke="#c8102e" stroke-width="'+1.6*k+'" stroke-dasharray="'+2*k+' '+2*k+'"/><circle cx="'+x+'" cy="'+(y+12*k)+'" r="'+3*k+'" fill="#c8102e"/>',
+ choynak:(x,y,k)=>'<ellipse cx="'+x+'" cy="'+(y+12*k)+'" rx="'+12*k+'" ry="'+10*k+'" fill="#fff" stroke="'+P+'" stroke-width="'+1.6*k+'"/><path d="M'+(x+11*k)+' '+(y+12*k)+'q'+8*k+' -1 '+10*k+' -'+9*k+'" stroke="#fff" stroke-width="'+3.4*k+'" fill="none"/><path d="M'+(x-11*k)+' '+(y+8*k)+'q-'+8*k+' 2 -'+5*k+' '+9*k+'" stroke="'+P+'" stroke-width="'+2*k+'" fill="none"/><ellipse cx="'+x+'" cy="'+(y+2*k)+'" rx="'+6*k+'" ry="'+2*k+'" fill="'+P+'"/><circle cx="'+x+'" cy="'+(y+13*k)+'" r="'+3*k+'" fill="'+P+'"/><circle cx="'+(x-6*k)+'" cy="'+(y+10*k)+'" r="'+1.6*k+'" fill="'+P+'"/><circle cx="'+(x+6*k)+'" cy="'+(y+10*k)+'" r="'+1.6*k+'" fill="'+P+'"/>',
+ qozon:(x,y,k)=>'<path d="M'+(x-12*k)+' '+(y+4*k)+'h'+24*k+'q0 '+14*k+' -'+12*k+' '+15*k+'q-'+12*k+' -1 -'+12*k+' -'+15*k+'z" fill="#c8102e"/><ellipse cx="'+x+'" cy="'+(y+4*k)+'" rx="'+13*k+'" ry="'+3*k+'" fill="#e0a92e"/><path d="M'+(x-14*k)+' '+(y+7*k)+'h-'+3*k+'M'+(x+14*k)+' '+(y+7*k)+'h'+3*k+'" stroke="#e0a92e" stroke-width="'+2.4*k+'" stroke-linecap="round"/><circle cx="'+(x-4*k)+'" cy="'+(y+10*k)+'" r="'+1.8*k+'" fill="#fff" opacity=".6"/>',
+ qoshiq:(x,y,k)=>'<g transform="rotate(-22 '+x+' '+(y+12*k)+')"><ellipse cx="'+(x-4*k)+'" cy="'+(y+4*k)+'" rx="'+4*k+'" ry="'+6*k+'" fill="#ffd166"/><path d="M'+(x-4*k)+' '+(y+9*k)+'v'+18*k+'" stroke="#e0a92e" stroke-width="'+2.2*k+'" stroke-linecap="round"/></g><g transform="rotate(22 '+x+' '+(y+12*k)+')"><path d="M'+(x+1*k)+' '+(y-1*k)+'v'+8*k+'M'+(x+4*k)+' '+(y-1*k)+'v'+8*k+'M'+(x+7*k)+' '+(y-1*k)+'v'+8*k+'M'+(x+1*k)+' '+(y+7*k)+'h'+6*k+'" stroke="#ffd166" stroke-width="'+1.6*k+'" stroke-linecap="round"/><path d="M'+(x+4*k)+' '+(y+8*k)+'v'+19*k+'" stroke="#e0a92e" stroke-width="'+2.2*k+'" stroke-linecap="round"/></g>'};
+const kinds=Object.keys(orn);seed=5;let oi=0;
+for(let i=0;i<6;i++){const tierY=by-bh+bh*(.2+i*.12),halfW=bh*.4*(.18+i*.15),cnt=2+Math.round(i*.8);
+ for(let k=0;k<cnt;k++){const x=bx-halfW+(k+.5)*(2*halfW/cnt)+(rnd()*20-10),y=tierY+rnd()*bh*.05,kk=1.15+rnd()*.35,kind=kinds[oi++%kinds.length];
+  s+='<g class="orn"><path d="M'+f1(x)+' '+f1(y-10)+'v10" stroke="#e0a92e" stroke-width="1.4"/>'+orn[kind](+f1(x),+f1(y),+kk.toFixed(2))+'</g>'}}
+s+='<path d="M'+bx+' '+(by-bh-36)+'l11 23 25 3-19 17 5 25-22-13-22 13 5-25-19-17 25-3z" fill="#ffd166" stroke="#e0a92e" stroke-width="2"/>';
+s+='<path d="M0 765Q360 728 720 775T1440 748V860H0Z" fill="url(#snowG)"/>';
+const cols=['#e0202b','#ffd166','#ffffff','#ff8a5b'];
 let gl='<path d="M-20 30Q180 100 380 40T780 40T1180 40T1460 30" fill="none" stroke="#4a050a" stroke-width="3"/>';
-for(let i=0;i<=36;i++){const t=i/36,x=-20+t*1480,y=36+Math.abs(Math.sin(t*Math.PI*3.6))*48;gl+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="12" fill="${cols[(i+1)%4]}" opacity=".22"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="7" fill="${cols[(i+1)%4]}"/>`}
+for(let i=0;i<=36;i++){const t=i/36,x=-20+t*1480,y=36+Math.abs(Math.sin(t*Math.PI*3.6))*48;gl+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="12" fill="'+cols[(i+1)%4]+'" opacity=".22"/><circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="7" fill="'+cols[(i+1)%4]+'"/>'}
 $('#scene').innerHTML=s+gl;
 
 /* ---------- Characters: each its own small SVG, moved with GPU transforms ---------- */
 const sh=rx=>`<ellipse cx="0" cy="2" rx="${rx}" ry="6" fill="#c99" opacity=".45"/>`;
 const svg=(vb,h,body,cls='',st='')=>`<svg viewBox="${vb}" style="--vh:${h};${st}" class="${cls}">${body}</svg>`;
-const snowman=svg('-52 -138 104 146',146,`<defs><radialGradient id="sb" cx=".38" cy=".32"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#e8cfd0"/></radialGradient></defs>`+sh(34)+`<circle cy="-26" r="28" fill="url(#sb)"/><circle cy="-72" r="21" fill="url(#sb)"/><circle cy="-106" r="16" fill="url(#sb)"/>
-<circle cy="-72" r="2.6" fill="#223"/><circle cy="-60" r="2.6" fill="#223"/><circle cy="-30" r="3" fill="#223"/>
-<circle cx="-6" cy="-110" r="2.4" fill="#223"/><circle cx="6" cy="-110" r="2.4" fill="#223"/><path d="M0-104l20 4-20 4z" fill="#ff8a2a"/><path d="M-7-98q7 6 14 0" stroke="#223" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path d="M-17-90q17 8 34 0v7q-17 8-34 0z" fill="#1f7a4d"/><path d="M8-86l4 22h8l-4-22z" fill="#17603c"/>
-<path d="M-15-116q15-26 30 0z" fill="#1f7a4d"/><rect x="-17" y="-119" width="34" height="6" rx="3" fill="#fff"/><circle cy="-130" r="5" fill="#fff"/>
-<path d="M-18-74l-26 14M-36-64l-6-8" stroke="#5a3a22" stroke-width="4" stroke-linecap="round" fill="none"/>
-<path class="arm" d="M18-76l28-22M40-93l4-11M40-93l12 0" stroke="#5a3a22" stroke-width="4" stroke-linecap="round" fill="none"/>`,'ch sway');
-const bunny=`<span class="walk b">`+svg('-30 -102 60 108',108,sh(20)+`<circle cx="-19" cy="-22" r="6" fill="#fff"/><ellipse cy="-24" rx="20" ry="22" fill="#f4f1ec"/><ellipse cx="3" cy="-20" rx="11" ry="14" fill="#fff"/>
-<ellipse cx="-10" cy="-2" rx="9" ry="4" fill="#e6e0d8"/><ellipse cx="10" cy="-2" rx="9" ry="4" fill="#e6e0d8"/>
-<ellipse cx="-7" cy="-82" rx="5.5" ry="18" fill="#f4f1ec" transform="rotate(-12 -7 -82)"/><ellipse cx="-7" cy="-82" rx="2.6" ry="12" fill="#ffb3c1" transform="rotate(-12 -7 -82)"/>
-<ellipse cx="8" cy="-82" rx="5.5" ry="18" fill="#f4f1ec" transform="rotate(14 8 -82)"/><ellipse cx="8" cy="-82" rx="2.6" ry="12" fill="#ffb3c1" transform="rotate(14 8 -82)"/>
-<circle cy="-54" r="15" fill="#f4f1ec"/><circle cx="5" cy="-57" r="2.4" fill="#223"/><circle cx="-5" cy="-57" r="2.4" fill="#223"/><circle cy="-51" r="2.6" fill="#ff7a93"/><circle cx="-9" cy="-48" r="3" fill="#ffb3c1" opacity=".7"/><circle cx="9" cy="-48" r="3" fill="#ffb3c1" opacity=".7"/>
-<path d="M-13-41q13 7 26 0v6q-13 7-26 0z" fill="#e0202b"/>`,'ch hop')+`</span>`;
-const maiden=svg('-40 -140 80 146',146,sh(30)+`<path d="M-12-88L-32 0H32L12-88Z" fill="#3d8fd6"/><path d="M-32 0H32L30-10H-30Z" fill="#fff"/><path d="M-3-88h6l4 78h-14z" fill="#fff"/>
-<circle cx="-16" cy="-40" r="2.4" fill="#fff"/><circle cx="17" cy="-28" r="2.4" fill="#fff"/><circle cx="-20" cy="-18" r="2" fill="#fff"/><path d="M12-88L32 0H22L6-88Z" fill="#2a74b8"/>
-<path d="M-12-84l-14 40" stroke="#3d8fd6" stroke-width="9" stroke-linecap="round"/><circle cx="-26" cy="-43" r="5" fill="#fff"/>
-<path class="arm" d="M11-84l24-22" stroke="#3d8fd6" stroke-width="9" stroke-linecap="round" fill="none"/>
-<circle cx="-11" cy="-88" r="5" fill="#f2c14e"/><circle cx="-13" cy="-79" r="4.6" fill="#f2c14e"/><circle cx="-15" cy="-70" r="4.2" fill="#f2c14e"/><circle cx="-16" cy="-62" r="3.8" fill="#f2c14e"/><path d="M-16-58l-3 7 6-1z" fill="#e0202b"/>
-<circle cy="-102" r="14" fill="#f6d2b8"/><path d="M-14-104q2-14 14-14t14 14q-6-8-14-8t-14 8z" fill="#f2c14e"/>
-<circle cx="-5" cy="-103" r="2" fill="#223"/><circle cx="5" cy="-103" r="2" fill="#223"/><path d="M-4-96q4 3 8 0" stroke="#c0392b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-9" cy="-98" r="3" fill="#ff9aa8" opacity=".6"/><circle cx="9" cy="-98" r="3" fill="#ff9aa8" opacity=".6"/>
-<path d="M-17-112Q0-140 17-112Q0-120-17-112Z" fill="#3d8fd6"/><path d="M-17-112Q0-140 17-112" stroke="#fff" stroke-width="3" fill="none"/><circle cy="-126" r="3" fill="#fff"/>`,'ch sway','animation-duration:1.9s');
-const peng=`<span class="walk">`+svg('-32 -86 64 92',92,sh(24)+`<ellipse cx="-9" cy="-1" rx="9" ry="4" fill="#ff9f1c"/><ellipse cx="9" cy="-1" rx="9" ry="4" fill="#ff9f1c"/>
-<ellipse cy="-38" rx="24" ry="37" fill="#1f2a33"/><ellipse cx="3" cy="-32" rx="15" ry="27" fill="#fff"/>
-<ellipse cx="-22" cy="-36" rx="7" ry="18" fill="#141c22" transform="rotate(14 -22 -36)"/><ellipse cx="22" cy="-36" rx="7" ry="18" fill="#141c22" transform="rotate(-20 22 -36)"/>
-<circle cx="-3" cy="-58" r="3" fill="#223"/><circle cx="10" cy="-58" r="3" fill="#223"/><circle cx="-2" cy="-59" r="1" fill="#fff"/><circle cx="11" cy="-59" r="1" fill="#fff"/><path d="M1-52l14 3-13 4z" fill="#ff9f1c"/>
-<path d="M-20-46q20 9 40 0v7q-20 9-40 0z" fill="#ffd166"/><path d="M-14-42l-6 20h7l5-19z" fill="#e8b440"/>
-<path d="M-19-66q19-26 38 0z" fill="#e0202b"/><rect x="-20" y="-69" width="40" height="6" rx="3" fill="#fff"/><circle cy="-80" r="5" fill="#fff"/>`,'ch wad')+`</span>`;
-const bear=svg('-34 -100 68 106',106,sh(28)+`<ellipse cy="-30" rx="26" ry="30" fill="#a0643a"/><ellipse cy="-24" rx="16" ry="20" fill="#d29a64"/>
-<ellipse cx="-14" cy="-2" rx="11" ry="6" fill="#8a5530"/><ellipse cx="14" cy="-2" rx="11" ry="6" fill="#8a5530"/>
-<rect x="-16" y="-42" width="32" height="26" rx="3" fill="#1f7a4d"/><rect x="-3" y="-42" width="6" height="26" fill="#ffd166"/><rect x="-16" y="-32" width="32" height="6" fill="#ffd166"/><path d="M0-42c-8-12-18-6-8 0m8 0c8-12 18-6 8 0" stroke="#ffd166" stroke-width="4" fill="none"/>
-<circle cx="-17" cy="-30" r="7" fill="#a0643a"/><circle cx="17" cy="-30" r="7" fill="#a0643a"/>
-<circle cx="-15" cy="-88" r="8" fill="#a0643a"/><circle cx="15" cy="-88" r="8" fill="#a0643a"/><circle cx="-15" cy="-88" r="4" fill="#d29a64"/><circle cx="15" cy="-88" r="4" fill="#d29a64"/>
-<circle cy="-72" r="20" fill="#a0643a"/><ellipse cy="-65" rx="10" ry="8" fill="#e3b583"/><ellipse cy="-69" rx="4" ry="3" fill="#2a1a10"/><circle cx="-7" cy="-77" r="2.5" fill="#2a1a10"/><circle cx="7" cy="-77" r="2.5" fill="#2a1a10"/><path d="M-3-62q3 3 6 0" stroke="#2a1a10" stroke-width="1.8" fill="none"/>`,'ch sway','animation-duration:1.1s');
-const gifts=svg('-62 -74 124 80',80,sh(56)+`<rect x="-58" y="-60" width="56" height="60" rx="4" fill="#e0202b"/><rect x="-58" y="-60" width="56" height="12" fill="#000" opacity=".12"/><rect x="-34" y="-60" width="8" height="60" fill="#ffd166"/><path d="M-30-60c-12-16-26-6-12 0m12 0c12-16 26-6 12 0" stroke="#ffd166" stroke-width="5" fill="none"/>
-<rect x="4" y="-40" width="54" height="40" rx="4" fill="#fff"/><rect x="27" y="-40" width="8" height="40" fill="#1f7a4d"/><rect x="4" y="-24" width="54" height="8" fill="#1f7a4d"/>`,'xs');
-const ginger=svg('-34 -84 68 90',90,sh(22)+`<path d="M-8-50h16l18 6q8 4 3 10l-17-4 2 16 12 18q3 6-5 6h-8l-11-16-11 16h-8q-8 0-5-6l12-18 2-16-17 4q-5-6 3-10z" fill="#c47a3c"/>
-<circle cy="-64" r="16" fill="#c47a3c"/><circle cx="-5" cy="-67" r="2.4" fill="#fff"/><circle cx="5" cy="-67" r="2.4" fill="#fff"/><path d="M-7-59q7 6 14 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<circle cy="-38" r="3.2" fill="#e0202b"/><circle cy="-27" r="3.2" fill="#1f7a4d"/><path d="M16-44l4 4 4-4 4 4M-16-44l-4 4-4-4-4 4M-14-4l4-4 4 4M6-4l4-4 4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,'ch jig xs');
-$('#ground').innerHTML=snowman+bunny+maiden+peng+bear+gifts+ginger;
+const B='#1e5bb8';
+const face=(y,sp=10,col='#223')=>'<circle cx="-'+sp+'" cy="'+y+'" r="3.6" fill="'+col+'"/><circle cx="'+sp+'" cy="'+y+'" r="3.6" fill="'+col+'"/><circle cx="-'+(sp-1.2)+'" cy="'+(y-1.3)+'" r="1.2" fill="#fff"/><circle cx="'+(sp+1.2)+'" cy="'+(y-1.3)+'" r="1.2" fill="#fff"/><path d="M-8 '+(y+9)+'q8 8 16 0" stroke="'+col+'" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="-'+(sp+5)+'" cy="'+(y+7)+'" r="3.6" fill="#ff8fa3" opacity=".55"/><circle cx="'+(sp+5)+'" cy="'+(y+7)+'" r="3.6" fill="#ff8fa3" opacity=".55"/>';
+const hat=(x,y,sc=1,rot=-14)=>'<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+sc+')"><path d="M-16 0Q-8-30 14-30L20-20Q8-22 6-14Q8-6 14 0Z" fill="#e0202b"/><rect x="-18" y="-4" width="36" height="8" rx="4" fill="#fff"/><circle cx="18" cy="-22" r="5" fill="#fff"/></g>';
+const cotton=(cx,cy)=>'<g fill="'+B+'"><circle cx="'+cx+'" cy="'+cy+'" r="4"/><circle cx="'+(cx-6)+'" cy="'+(cy-4)+'" r="2.6"/><circle cx="'+(cx+6)+'" cy="'+(cy-4)+'" r="2.6"/><circle cx="'+(cx-6)+'" cy="'+(cy+4)+'" r="2.6"/><circle cx="'+(cx+6)+'" cy="'+(cy+4)+'" r="2.6"/></g>';
+const teapot=svg('-66 -118 132 124',112,sh(42)+'<path d="M36-40q24-4 28-28l7 3q-4 32-33 36z" fill="#fff" stroke="'+B+'" stroke-width="2.4"/><path d="M-38-54q-26 4-22 24q5 15 24 10" stroke="'+B+'" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cy="-36" rx="41" ry="35" fill="#fff" stroke="'+B+'" stroke-width="2.4"/><path d="M-37-50q37 10 74 0M-38-20q38 10 76 0" stroke="'+B+'" stroke-width="3" fill="none"/>'+cotton(-26,-34)+cotton(26,-34)+'<ellipse cy="-70" rx="22" ry="6" fill="#fff" stroke="'+B+'" stroke-width="2.4"/>'+face(-40)+hat(2,-74,1.1),'ch hop');
+const bowl=svg('-52 -104 104 110',92,sh(32)+'<path class="steam" d="M-10-62q-6-8 0-16t0-16" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/><path class="steam" d="M2-62q-6-8 0-16t0-16" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/><path class="steam" d="M14-62q-6-8 0-16t0-16" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/><ellipse cy="-3" rx="16" ry="4" fill="#dfe6f2"/><path d="M-42-52h84q-4 44-42 48q-38-4-42-48z" fill="#fff" stroke="'+B+'" stroke-width="2.4"/><path d="M-41-46h82" stroke="'+B+'" stroke-width="5"/>'+cotton(-24,-30)+cotton(24,-30)+face(-30,9)+hat(-20,-52,.8,-24),'ch sway','animation-duration:1.3s');
+const pot=svg('-64 -112 128 118',104,sh(46)+'<path d="M-46-56h92q2 52-46 58q-48-6-46-58z" fill="#c8102e"/><path d="M-40-48q-4 30 14 44" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/><path d="M-50-50q-12 0-12 8M50-50q12 0 12 8" stroke="#e0a92e" stroke-width="6" fill="none" stroke-linecap="round"/>'+face(-30,13,'#3a0a0e')+'<g class="lid"><ellipse cy="-58" rx="49" ry="9" fill="#e0a92e"/><path d="M-30-62q30-14 60 0" fill="#ffd166"/><rect x="-7" y="-76" width="14" height="10" rx="4" fill="#b8860b"/>'+hat(2,-78,.9,10)+'</g>','ch');
+const pan=`<span class="walk">`+svg('-78 -104 156 110',94,sh(40)+'<path d="M-14-6l-6 6M14-6l6 6" stroke="#2b2f36" stroke-width="5" stroke-linecap="round"/><path d="M28-58l46-16" stroke="#7a4a26" stroke-width="10" stroke-linecap="round"/><circle cx="0" cy="-48" r="40" fill="#2b2f36"/><circle cx="0" cy="-48" r="33" fill="#3d434d"/><path d="M-16-52q-12 4-10 18q8 12 22 10q14 0 18-12q2-14-12-18q-10-6-18 2z" fill="#fff"/><circle cx="4" cy="-44" r="9" fill="#ffc21a"/>'+face(-58,13,'#fff')+hat(-6,-86,1,-10),'ch wad')+'</span>';
+const plate=svg('-48 -112 96 118',100,sh(30)+'<path d="M-12-6v6M12-6v6" stroke="#b8860b" stroke-width="5" stroke-linecap="round"/><path d="M-36-52l-10 18M36-52l12-16" stroke="#e0a92e" stroke-width="5" stroke-linecap="round"/><circle cy="-52" r="42" fill="#fff" stroke="#e0a92e" stroke-width="4"/><circle cy="-52" r="31" fill="none" stroke="#c8102e" stroke-width="3" stroke-dasharray="5 4"/>'+face(-56,11)+hat(4,-92,1,8),'ch jig xs');
+const cutl=svg('-44 -120 88 126',104,sh(28)+'<g class="ch jig" style="animation-duration:.8s"><path d="M-14-70v66" stroke="#c9ced6" stroke-width="7" stroke-linecap="round"/><ellipse cx="-14" cy="-86" rx="14" ry="20" fill="#dfe3e8" stroke="#aab1bb" stroke-width="2"/><circle cx="-19" cy="-90" r="2.4" fill="#223"/><circle cx="-9" cy="-90" r="2.4" fill="#223"/><path d="M-19-80q5 5 10 0" stroke="#223" stroke-width="2" fill="none" stroke-linecap="round"/></g><g class="ch jig" style="animation-duration:.8s;animation-delay:-.4s"><path d="M18-74v70" stroke="#c9ced6" stroke-width="7" stroke-linecap="round"/><path d="M6-108v24q0 10 12 10t12-10v-24M14-108v20M22-108v20" stroke="#dfe3e8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="13" cy="-84" r="2.2" fill="#223"/><circle cx="23" cy="-84" r="2.2" fill="#223"/></g>','xs');
+$('#ground').innerHTML=teapot+bowl+pot+pan+plate+cutl;
 
 /* ---------- Awards ---------- */
 const awards=list(get('nominatsiyalar.royxat'));
@@ -662,7 +680,14 @@ const loop=t=>{if(!running){last=0;return}const dt=last?Math.min((t-last)/16.7,3
  requestAnimationFrame(loop)};
 document.addEventListener('visibilitychange',()=>{const was=running;running=!document.hidden;if(running&&!was)requestAnimationFrame(loop)});
 if(reduce){cx.fillStyle='rgba(255,255,255,.85)';for(const f of flakes){cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}running=false}else requestAnimationFrame(loop);
-hero.addEventListener('click',e=>{if(e.target.closest('a,button,form'))return;fire(e.clientX,e.clientY)});
+/* archa bezagi yoki idish-tovoq qahramon bosilsa, tasodifiy Yangi yil tabrigi chiqadi */
+const greets=list(M.tabriklar);let lastG=-1;
+const greet=(cx,cy)=>{if(!greets.length)return;let i;do{i=Math.floor(Math.random()*greets.length)}while(greets.length>1&&i===lastG);lastG=i;
+ const b=hero.getBoundingClientRect(),el=document.createElement('div');el.className='greet';el.innerHTML=fmt(greets[i]);
+ el.style.left=Math.max(130,Math.min(b.width-130,cx-b.left))+'px';el.style.top=Math.max(80,cy-b.top-14)+'px';hero.appendChild(el);setTimeout(()=>el.remove(),3300)};
+hero.addEventListener('click',e=>{if(e.target.closest('a,button,form'))return;
+ if(e.target.closest('.orn,.ground svg')){greet(e.clientX,e.clientY);if(!reduce)fire(e.clientX,e.clientY-40);return}
+ fire(e.clientX,e.clientY)});
 const salute=()=>{for(let i=0;i<5;i++)setTimeout(()=>fire(W*(.15+Math.random()*.7),H*(.12+Math.random()*.35)),i*260)};
 $('#boom').addEventListener('click',salute);
 
