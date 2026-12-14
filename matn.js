@@ -205,7 +205,12 @@ window.MATN = {
       yordamYurish: "Sudrab atrofga qarang · polni bosib yuring · joystik yoki W A S D · idishlar, sovg'alar va grammofonni bosing",
       musiqaYoq: "♪ Musiqa yangradi",
       musiqaOch: "Musiqa to'xtadi",
-      doska: "Tilaklar devori"
+      doska: "Tilaklar devori",
+      yozish: "+ Tilak yozish",                     // doska ostidagi taxtacha
+      yozishSarlavha: "Tilaklar devoriga yozing",
+      ism: "Ismingiz", tilak: "Tilagingiz", bekor: "Bekor qilish", yubor: "Doskaga ilish",
+      toldiring: "Ismingiz va tilagingizni yozing",
+      ilindi: "Tilagingiz doskaga ilindi!"
     }
   },
 

@@ -276,6 +276,14 @@ body.locked{overflow:hidden}
 .count.big b{font-size:clamp(32px,7vw,72px)}
 .count.big small{font-size:14px}
 .sanoq .cta{justify-content:center;margin-top:26px}
+.sanoq2{margin-top:clamp(22px,3vw,34px);padding-top:clamp(18px,2.5vw,26px);border-top:1px dashed rgba(255,209,102,.35)}
+.sanoq2 h3{margin:0 0 12px;font:800 clamp(18px,2.2vw,24px)/1.2 Unbounded,sans-serif;color:#fff}
+.sanoq2 .count.big{justify-content:flex-start;gap:clamp(6px,1vw,12px);flex-wrap:nowrap}
+.sanoq2 .count.big div{flex:1 1 0;min-width:0;max-width:110px;padding:clamp(10px,1.4vw,16px) 4px}
+.sanoq2 .count.big b{font-size:clamp(24px,3.2vw,40px)}
+.sanoq2 .count.big small{font-size:12px}
+.sanoq2 .btn{margin-top:16px}
+@media(max-width:640px){.sanoq2{text-align:center}.sanoq2 .count.big{justify-content:center}.sanoq2 .count.big b{font-size:clamp(24px,8vw,38px)}}
 .prog{background:var(--deep)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:start}
 .sched{list-style:none;margin:0;padding:0}
@@ -398,6 +406,16 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .lbwish{width:min(86vw,460px);aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:34px;border-radius:6px;color:#3a1a10;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-2deg)}
 .lbwish p{margin:0;font:600 clamp(19px,4.6vw,27px)/1.4 Manrope,sans-serif;overflow:auto}
 .lbwish b{color:#9c1420;font:800 18px/1.2 Manrope,sans-serif}
+.a3wf{position:absolute;left:50%;top:50%;z-index:6;width:min(92vw,420px);transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:.25s;background:#fff8ec;color:#3a1a10;border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:3px solid #e8c46a;display:flex;flex-direction:column;gap:10px}
+.a3wf.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.a3wf h3{margin:0 0 4px;font:800 19px/1.25 Unbounded,sans-serif;color:#9c1420}
+.a3wf input,.a3wf textarea{font:600 16px/1.4 Manrope,sans-serif;padding:11px 13px;border:2px solid #ead7b4;border-radius:12px;background:#fff;color:#3a1a10;resize:none;width:100%;box-sizing:border-box}
+.a3wf input:focus,.a3wf textarea:focus{outline:none;border-color:#c8102e}
+.a3wf div{display:flex;gap:10px;justify-content:flex-end}
+.a3wf button{font:800 15px Manrope,sans-serif;border:0;border-radius:999px;padding:11px 18px;cursor:pointer}
+.a3wf .yes{background:#c8102e;color:#fff}.a3wf .yes:disabled{opacity:.6}
+.a3wf .no{background:#f1e3c8;color:#7a0a11}
+.a3wf .er{margin:0;min-height:1em;color:#c8102e;font:600 13px Manrope,sans-serif}
 .a3mode{position:absolute;z-index:3;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:11px 16px;border:2px solid #ffd166;border-radius:999px;background:rgba(60,6,12,.75);color:#ffd166;font:800 14px/1 Manrope,sans-serif;cursor:pointer}
 .a3joy{position:absolute;z-index:3;left:max(18px,env(safe-area-inset-left));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,rgba(255,248,238,.18),rgba(255,248,238,.06));border:2px solid rgba(255,209,102,.6);touch-action:none}
 .a3joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e0a92e);box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none}
@@ -554,18 +572,6 @@ nav .links{order:3;width:100%}
   <div class="ground" id="ground" aria-hidden="true"></div>
 </header>
 
-<section class="band sanoq" id="sanoq">
-  <div class="wrap">
-    <h2 data-t="sanoqSarlavha"></h2>
-    <div class="count big" aria-live="off">
-      <div><b id="cd">0</b><small>kun</small></div>
-      <div><b id="ch">00</b><small>soat</small></div>
-      <div><b id="cm">00</b><small>daqiqa</small></div>
-      <div><b id="cs">00</b><small>soniya</small></div>
-    </div>
-    <div class="cta"><button class="btn" id="boom" type="button" data-t="tugmaSalyut"></button></div>
-  </div>
-</section>
 
 <section class="band taklif" id="taklif">
   <div class="wrap">
@@ -660,6 +666,16 @@ nav .links{order:3;width:100%}
       <p data-t="xarita.manzil"></p>
       <p data-t="sanaMatni"></p>
       <div class="cta"><a class="btn" id="mapOpen" target="_blank" rel="noopener" data-t="xarita.tugmaOchish"></a><a class="btn ghost" id="mapRoute" target="_blank" rel="noopener" data-t="xarita.tugmaYol"></a></div>
+      <div class="sanoq2" id="sanoq">
+        <h3 data-t="sanoqSarlavha"></h3>
+        <div class="count big" aria-live="off">
+          <div><b id="cd">0</b><small>kun</small></div>
+          <div><b id="ch">00</b><small>soat</small></div>
+          <div><b id="cm">00</b><small>daqiqa</small></div>
+          <div><b id="cs">00</b><small>soniya</small></div>
+        </div>
+        <button class="btn" id="boom" type="button" data-t="tugmaSalyut"></button>
+      </div>
     </div>
     <div class="map"><iframe id="mapFrame" title="Xarita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
@@ -1039,13 +1055,15 @@ const drawWall=()=>{const h=server.map(w=>card(w.matn,w.ism)).join('')+local.map
 const loadWishes=()=>fetch(API+'tilaklar',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{server=Array.isArray(j.items)?j.items:[];serverOk=true;drawWall()}).catch(()=>{serverOk=false});
 drawWall();loadWishes();
 setInterval(()=>{if(!document.hidden)loadWishes()},45000);
+/* tilak yuborish: sayt formasi ham, 3D doska ham shundan foydalanadi */
+const postWish=(n,t)=>fetch(API+'tilaklar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ism:n,matn:t})})
+  .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw j;return j}))
+  .then(j=>{if(j.item)server.unshift(j.item);if(!$('#wName').value)$('#wName').value=n;drawWall()})
+  .catch(j=>{if(j&&j.xato)throw j;local.unshift({n,t});saveLocal();drawWall()});
+window.__postWish=postWish;
 $('#wishForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#wName').value.trim(),t=$('#wText').value.trim();if(!n||!t)return;
  const btn=e.submitter||$('#wishForm button');btn.disabled=true;
- fetch(API+'tilaklar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ism:n,matn:t})})
-  .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw j;return j}))
-  .then(j=>{if(j.item)server.unshift(j.item);$('#wText').value='';drawWall()})
-  .catch(j=>{if(j&&j.xato){alert(j.xato);return}local.unshift({n,t});saveLocal();$('#wText').value='';drawWall()})
-  .finally(()=>{btn.disabled=false})});
+ postWish(n,t).then(()=>{$('#wText').value=''}).catch(j=>alert(j.xato)).finally(()=>{btn.disabled=false})});
 
 /* ---------- Ishtirok chiptasi ----------
    Javob serverga (/api/javob) yuboriladi: tashkilotchilar ro'yxatni ko'radi (DEPLOY.md). */
@@ -1122,12 +1140,13 @@ $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={go:docu
    x.globalAlpha=1;requestAnimationFrame(f)};requestAnimationFrame(f)});
  const api={items:()=>items.slice(),open:openItem,rowsFor,lite,text:U,tabriklar:list(M.tabriklar),qutilar:list(A.qutilar),music:{toggle:()=>$('#vinyl').click(),on:()=>$('#vinyl').classList.contains('on')},
   wishes:()=>[...server.map(w=>({ism:w.ism,matn:w.matn})),...local.map(w=>({ism:w.n,matn:w.t})),...fixed.map(w=>({ism:String(w.ism||'').replace(/\*/g,''),matn:String(w.matn||'').replace(/\*/g,'')}))],
+  addWish:(n,t)=>window.__postWish(n,t),myName:()=>($('#wName').value||'').trim(),
   openWish:w=>{const c=['#ffe680','#ffb3c7','#b8f0c8','#a8d8ff','#ffc999','#d9c2ff'][Math.floor(Math.random()*6)];lbIn.innerHTML='<div class="lbwish" style="background:'+c+'"><p>'+esc(w.matn)+'</p><b>— '+esc(w.ism||'')+'</b></div>';lb.hidden=false}};
  const open3d=()=>{if(busy3||!a3.hidden)return;busy3=true;
   a3.hidden=false;a3load.textContent=U.yuklanmoqda||'';a3load.hidden=false;a3gl.classList.remove('show');document.body.classList.add('locked');
   void a3.offsetWidth;a3.classList.add('on');
   const w=wind(1700,false);
-  const ready=import('./assets/archa3d.js?v=5').then(mod=>mod.start(a3gl,api));
+  const ready=import('./assets/archa3d.js?v=6').then(mod=>mod.start(a3gl,api));
   Promise.all([ready,w]).then(([s])=>{scene3=s;a3load.hidden=true;a3gl.classList.add('show');$('#a3cnt').textContent=items.length?String(U.hisob||'').replace('{n}',items.length):(U.bosh||'');
    const sf=a3gl.getBoundingClientRect();if(typeof fire==='function'){fire(sf.width*.5,sf.height*.35)}})
    .catch(()=>{a3load.textContent=U.xato||'Xato'}).finally(()=>{busy3=false})};
@@ -1135,7 +1154,7 @@ $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={go:docu
   wind(1100,true).then(()=>{if(scene3){scene3.stop();scene3=null}a3.classList.remove('on');
    setTimeout(()=>{a3.hidden=true;document.body.classList.remove('locked');busy3=false},350)})};
  $('#a3back').addEventListener('click',close3d);
- addEventListener('keydown',e=>{if(e.key==='Escape'&&!a3.hidden&&lb.hidden)close3d()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!a3.hidden&&lb.hidden&&!document.querySelector('.a3wf.show'))close3d()});
 
  /* yuklash: rasm brauzerda kichraytiriladi, video hajmi va davomiyligi oldindan tekshiriladi */
  const msg=(t,bad)=>{const m=$('#upMsg');m.textContent=t||'';m.className='upmsg'+(bad?' bad':'')};
@@ -1225,7 +1244,7 @@ $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={go:docu
 /* ---------- Ekrandan tashqaridagi animatsiyalarni to'xtatish (qotmasin) ---------- */
 if('IntersectionObserver' in window){
  const watch=(el,onChange)=>{if(el)new IntersectionObserver(es=>es.forEach(e=>onChange(e.isIntersecting)),{rootMargin:'120px'}).observe(el)};
- for(const sel of ['.hero','#archa','#taklif','#rsvp','#sanoq'])watch(document.querySelector(sel),v=>document.querySelector(sel).classList.toggle('paused',!v));
+ for(const sel of ['.hero','#archa','#taklif','#rsvp'])watch(document.querySelector(sel),v=>document.querySelector(sel).classList.toggle('paused',!v));
  if(lite)watch(document.querySelector('.hero'),v=>$('#flyer').classList.toggle('away',!v));
 }
 

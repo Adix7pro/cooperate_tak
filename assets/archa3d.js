@@ -617,10 +617,9 @@ export async function start(host, api) {
     }
   }
 
+  let drawNotes = () => {};
   /* ---------- tilaklar doskasi (chap devorda): rangli qog'ozchalar, bosilsa kattalashadi ---------- */
   {
-    const wishes = (api.wishes ? api.wishes() : []).filter(w => w && w.matn).slice(0, 400);          // ko'paysa qog'ozlar kichrayadi
-    const TW = wishes.length <= 30 ? 256 : wishes.length <= 100 ? 160 : 112, k = TW / 256;   // kichik qog'ozga kichik tekstura
     const bw = 3.8, bh = 2.6, wbG = new T.Group(); wbG.position.set(-S + .22, 3.35, 3.35); wbG.rotation.y = Math.PI / 2; leftG.add(wbG);
     const cork = tex(256, 256, (g, w, h) => { g.fillStyle = '#b98a55'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${R() < .5 ? '90,55,25' : '235,200,150'},${.15 + R() * .2})`; g.fillRect(R() * w, R() * h, 1 + R() * 2.5, 1 + R() * 2.5); } }, [2, 1.4]);
     rbox(bw + .24, bh + .24, .08, .03, M.darkWood, 0, 0, .02, wbG, false);
@@ -629,24 +628,36 @@ export async function start(host, api) {
     const tt = tex(512, 96, (g, w, h) => { g.fillStyle = '#7a0a11'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 44); g.fill(); g.strokeStyle = '#e8c46a'; g.lineWidth = 5; g.stroke(); g.fillStyle = '#ffd166'; g.font = '800 46px Unbounded, Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(title, w / 2, h / 2 + 2); });
     mesh(new T.PlaneGeometry(1.9, .36), keep(new T.MeshStandardMaterial({ map: tt, transparent: true, roughness: .6 })), 0, bh / 2 + .02, .1, wbG, false);
     const cols = ['#ffe680', '#ffb3c7', '#b8f0c8', '#a8d8ff', '#ffc999', '#d9c2ff', '#fff3c4'];
+    /* «+ Tilak yozish» taxtachasi: bosilsa yozish oynasi ochiladi */
+    const addTx = tex(512, 112, (g, w, h) => { g.fillStyle = '#ffd166'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 50); g.fill(); g.strokeStyle = '#7a0a11'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#7a0a11'; g.font = '800 46px Unbounded, Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((api.text && api.text.yozish) || '+ Tilak yozish', w / 2, h / 2 + 2); });
+    const addBtn = mesh(new T.PlaneGeometry(1.5, .33), keep(new T.MeshStandardMaterial({ map: addTx, transparent: true, roughness: .5, emissive: new T.Color('#ffb703'), emissiveIntensity: .25 })), 0, -bh / 2 - .3, .1, wbG, false);
+    markClick(addBtn, { kind: 'wishAdd', root: addBtn });
+    const notesG = new T.Group(); wbG.add(notesG);
+    drawNotes = () => {
+    for (let i = clickables.length - 1; i >= 0; i--) if (clickables[i].userData.click && clickables[i].userData.click.kind === 'wish') clickables.splice(i, 1);
+    while (notesG.children.length) { const o = notesG.children.pop(); o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); }
+    const wishes = (api.wishes ? api.wishes() : []).filter(w => w && w.matn).slice(0, 400);          // ko'paysa qog'ozlar kichrayadi
+    const TW = wishes.length <= 30 ? 256 : wishes.length <= 100 ? 160 : 112, k = TW / 256;   // kichik qog'ozga kichik tekstura
     const n2 = Math.max(1, wishes.length), aspect = bw / (bh - .25), cN = Math.max(2, Math.ceil(Math.sqrt(n2 * aspect))), rN = Math.max(1, Math.ceil(n2 / cN));
     const cw = bw / cN, ch = (bh - .3) / rN, ns = Math.min(cw, ch) * .86;
     const wrap = (g, text, maxW, maxL) => { const words = String(text).split(/\s+/); let lines = [], cur = ''; for (const wd of words) { const tst = cur ? cur + ' ' + wd : wd; if (g.measureText(tst).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = tst; } if (cur) lines.push(cur); if (lines.length > maxL) { lines = lines.slice(0, maxL); lines[maxL - 1] = lines[maxL - 1].replace(/.{0,2}$/, '…'); } return lines; };
     wishes.forEach((w, i) => {
       const col = cols[i % cols.length];
-      const nt = tex(TW, TW, (g, W, H) => {
+      const nt = new T.CanvasTexture(canvasOf(TW, TW, (g, W, H) => {
         g.fillStyle = col; g.fillRect(0, 0, W, H); const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(255,255,255,.25)'); gr.addColorStop(1, 'rgba(0,0,0,.08)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
         g.fillStyle = '#3a1a10'; g.textAlign = 'center'; let fsz = Math.round(30 * k), lines;
         do { g.font = `600 ${fsz}px Manrope, "Segoe UI", sans-serif`; lines = wrap(g, w.matn, W - 34 * k, 6); fsz -= 1; } while (fsz > 9 && lines.length * fsz * 1.25 > H - 80 * k);
         const lh = (fsz + 1) * 1.22, y0b = (H - 50 * k - lines.length * lh) / 2 + lh * .8;
         lines.forEach((ln, k) => g.fillText(ln, W / 2, y0b + k * lh));
         g.fillStyle = '#9c1420'; g.font = `800 ${Math.max(9, Math.round(22 * k))}px Manrope, sans-serif`; g.fillText('— ' + String(w.ism || '').slice(0, 22), W / 2, H - 22 * k);
-      });
+      })); nt.colorSpace = T.SRGBColorSpace; nt.anisotropy = 4;
       const c = i % cN, rI = Math.floor(i / cN), x = -bw / 2 + cw * (c + .5) + (R() - .5) * cw * .08, y = bh / 2 - .3 - ch * (rI + .5) + (R() - .5) * ch * .06;
-      const note = mesh(new T.PlaneGeometry(ns, ns), std('#ffffff', { map: nt, roughness: .85 }), x, y, .09 + i * .0005, wbG, false); note.rotation.z = (R() - .5) * .14;
-      mesh(new T.SphereGeometry(Math.min(.035, ns * .09), 10, 8), std(['#c81d25', '#2f6fd6', '#e0a526'][i % 3], { roughness: .3 }), x, y + ns * .4, .12, wbG, false);
+      const note = mesh(new T.PlaneGeometry(ns, ns), std('#ffffff', { map: nt, roughness: .85 }), x, y, .09 + i * .0005, notesG, false); note.rotation.z = (R() - .5) * .14;
+      mesh(new T.SphereGeometry(Math.min(.035, ns * .09), 10, 8), std(['#c81d25', '#2f6fd6', '#e0a526'][i % 3], { roughness: .3 }), x, y + ns * .4, .12, notesG, false);
       markClick(note, { kind: 'wish', w, root: note });
     });
+    };
+    drawNotes();
   }
 
   /* ---------- tokchali shkaf, grammofon, chiroq, plastinkalar (orqa devorda) ---------- */
@@ -704,6 +715,27 @@ export async function start(host, api) {
   tickers.push((t, dt) => { for (const b of burst) { if (b.life <= 0) continue; b.life -= dt * .9; b.v.y -= dt * 2.2; b.s.position.addScaledVector(b.v, dt); b.s.material.opacity = Math.max(0, b.life); } });
   const ui = host.parentElement || document.body;
   const say = document.createElement('div'); say.className = 'a3say'; ui.appendChild(say); cleanups.push(() => say.remove());
+  /* tilak yozish oynasi (3D ichida) */
+  const wf = document.createElement('form'); wf.className = 'a3wf'; wf.noValidate = true;
+  const TX = api.text || {};
+  wf.innerHTML = '<h3></h3><input name="n" maxlength="40" autocomplete="name"><textarea name="t" maxlength="300" rows="4"></textarea><div><button type="button" class="no"></button><button type="submit" class="yes"></button></div><p class="er"></p>';
+  wf.querySelector('h3').textContent = TX.yozishSarlavha || 'Tilaklar devoriga yozing';
+  wf.n.placeholder = TX.ism || 'Ismingiz'; wf.t.placeholder = TX.tilak || 'Tilagingiz';
+  wf.querySelector('.no').textContent = TX.bekor || 'Bekor qilish'; wf.querySelector('.yes').textContent = TX.yubor || 'Doskaga ilish';
+  ui.appendChild(wf); cleanups.push(() => wf.remove());
+  ['pointerdown', 'wheel', 'touchstart', 'touchmove'].forEach(ev => wf.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  const closeWF = () => { wf.classList.remove('show'); document.activeElement && document.activeElement.blur && document.activeElement.blur(); };
+  const openWF = () => { wf.querySelector('.er').textContent = ''; if (!wf.n.value && api.myName) wf.n.value = api.myName(); wf.classList.add('show'); setTimeout(() => (wf.n.value ? wf.t : wf.n).focus(), 60); };
+  wf.querySelector('.no').addEventListener('click', closeWF);
+  wf.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeWF(); } });
+  wf.addEventListener('submit', e => {
+    e.preventDefault(); const n = wf.n.value.trim(), t = wf.t.value.trim();
+    if (!n || !t) { wf.querySelector('.er').textContent = TX.toldiring || 'Ismingiz va tilagingizni yozing'; return; }
+    const b = wf.querySelector('.yes'); b.disabled = true;
+    Promise.resolve(api.addWish ? api.addWish(n, t) : null).then(() => { wf.t.value = ''; closeWF(); drawNotes(); salute(new T.Vector3(-S + .4, 3.4, 3.35)); showSay('<b>' + (TX.ilindi || 'Tilagingiz doskaga ilindi!') + '</b>', new T.Vector3(-S + .4, 4.4, 3.35)); })
+      .catch(err => { wf.querySelector('.er').textContent = (err && err.xato) || 'Xatolik, qayta urinib ko\'ring'; })
+      .finally(() => { b.disabled = false; });
+  });
   let sayAt = null, sayT = 0;
   const greets = (api.tabriklar && api.tabriklar.length) ? api.tabriklar : ['Yangi yilingiz bilan!'];
   let lastG = -1;
@@ -720,6 +752,7 @@ export async function start(host, api) {
     if (entry.kind === 'orn') { showSay(esc(pickGreet()), point); salute(point); entry.kick = 1; }
     else if (entry.kind === 'gift') { showSay('<b>' + esc(entry.name) + '</b>' + esc(pickGreet()), point.clone().setY(point.y + .3)); salute(point); entry.bump = 1; }
     else if (entry.kind === 'wish' && api.openWish) { api.openWish(entry.w); }
+    else if (entry.kind === 'wishAdd') { openWF(); }
     else if (entry.kind === 'gram' && api.music) { api.music.toggle(); setTimeout(() => showSay(esc(api.music.on() ? (tx3.musiqaYoq || '♪ Musiqa yangradi') : (tx3.musiqaOch || 'Musiqa to\'xtadi')), point.clone().setY(point.y + .4)), 60); }
   };
   tickers.push((t, dt) => { for (const c of clickables) { const e = c.userData.click; if (e.kind === 'gift' && e.bump > 0) { e.bump = Math.max(0, e.bump - dt * 2.5); const k = Math.sin(e.bump * Math.PI); e.root.scale.set(1 + k * .12, 1 + k * .25, 1 + k * .12); } } });
