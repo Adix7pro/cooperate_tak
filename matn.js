@@ -108,7 +108,7 @@ window.MATN = {
 
   /* ---------- Teskari sanoq ---------- */
   sanoqSarlavha: "Bayramgacha qoldi",
-  tugmaSalyut: "Salyut!",
+  tugmaSalyut: "Ko'rishguncha!",
 
   /* ---------- Taklifnoma xati ---------- */
   xat: {
