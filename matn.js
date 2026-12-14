@@ -86,7 +86,24 @@ window.MATN = {
     variantlar: { ha: "Albatta", balki: "Ehtimol", yoq: "Afsus, yo'q" },
     tugma: "Yuborish",
     muhr: { ha: "KUTAMIZ!", balki: "O'YLAB KO'RING", yoq: "AFSUS" },   // chiptaga bosiladigan muhr
-    tabrik: "Kirib kelayotgan yangi yilingiz bilan!"   // javob yuborilgach chiqadigan yozuv (har qanday javobda bir xil)
+    tabrik: "Kirib kelayotgan yangi yilingiz bilan!",  // javob yuborilgach chiqadigan birinchi qator (har qanday javobda)
+    // Tabrik ostidagi qo'shimcha: har javobga bittasi tasodifan tanlanadi.
+    // «Albatta» yoki «Ehtimol» tanlanganda pastda manzil va xarita ochiladi.
+    javoblar: {
+      ha: [
+        "Sizni kutamiz! Eng yaxshi kayfiyatingiz va eng zo'r raqsingizni olib keling, qolganini o'zimiz tayyorlaymiz. Manzil pastda.",
+        "Ajoyib qaror! Bu kecha butun yilgi mehnatingiz uchun jamoadan kichik «rahmat». Manzil va yo'l pastda.",
+        "Zo'r! Telefoningizni quvvatlab keling: esdalik suratlari ko'p bo'ladi. Manzil pastda."
+      ],
+      balki: [
+        "Kichik maslahat: yil bir marta tugaydi, bunday kecha ham yilda bir marta bo'ladi. Manzil pastda, fikringiz o'zgarsa, shunchaki kelavering.",
+        "O'ylab ko'ring: jamoa bilan bir dasturxon atrofidagi bitta kecha yilning eng iliq xotirasi bo'lib qolishi mumkin. Manzil pastda."
+      ],
+      yoq: [
+        "Sizsiz dasturxonda bitta joy bo'sh qoladi. «Tilaklar» bo'limida jamoaga bir og'iz iliq so'z qoldiring, o'sha kechasi o'qiymiz.",
+        "Afsus! Ammo tilagingiz bizga yetib borishi mumkin: «Tilaklar» bo'limida jamoaga yaxshi so'z yozib qoldiring."
+      ]
+    }
   },
 
   /* ---------- Teskari sanoq ---------- */
@@ -116,7 +133,7 @@ window.MATN = {
     { belgi: "sahna", rasm: "assets/memlar/sahna.jpg", stiker: ["SAHNADA", "UYDA YULDUZI"], nomi: "Bayram sahna ko'rinishlari", matn: "Sahnada Uyda «yulduzlari» chiqadi. Kim kutilmagan iste'dodini ko'rsatadi, buni faqat kechaning o'zida bilasiz. Telefoningiz zaryadini oldindan to'ldirib keling!" },
     { belgi: "konkurs", rasm: "assets/memlar/konkurs.jpg", stiker: ["KIM ENG ZO'R?", "MEN"], nomi: "Konkurslar", matn: "Kim eng chaqqon, kim eng ijodkor, kim eng zo'ri? Faol qatnashganlarni yoqimli sovg'alar kutmoqda." },
     { belgi: "surat", rasm: "assets/memlar/surat.jpg", stiker: ["PENSIYADA", "ESLAB YURAMIZ"], nomi: "Suratga tushish", matn: "Esdalik uchun rasmga tushing: kelasi yil yoki pensiya yoshida eslab yurasiz." },
-    { belgi: "dasturxon", rasm: "assets/memlar/sovga.jpg", stiker: ["SOVG'ALAR", "YO'LDA!"], nomi: "Esdalik sovg'alari", matn: "Yangi yilda ham yodda qoluvchi esdalik sovg'alari." }
+    { belgi: "dasturxon", rasm: "assets/memlar/sovga.jpg", stiker: ["SOVG'ALAR", "YO'LDA!"], nomi: "Esdalik sovg'alari", matn: "Yangi yilda yodda qoluvchi esdalik sovg'alari." }
   ],
 
   /* ---------- Kecha dasturi ---------- */

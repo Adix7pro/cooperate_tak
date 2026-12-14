@@ -468,12 +468,16 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .wnote{font-size:14px;opacity:.85;margin:10px 0 0}
 .wish .mine{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#7a0a11;opacity:.7}
 .ok.show{display:block}
+.ok b{display:block;font-weight:800;font-size:17px}
+.ok span{display:block;margin-top:6px;line-height:1.5}
 .place{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-top:20px}
 .place div{border-top:3px solid var(--gold);padding-top:12px}
 .place b{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .place span{font-size:18px;font-weight:800}
 footer{background:#5c060c;padding:32px max(5vw,16px);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-between}
+.tk-foot{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:22px;padding-top:14px;border-top:2px dashed rgba(122,10,17,.22);color:#7a0a11;font:600 14px/1.4 Manrope,sans-serif}
+.tk-foot a{margin-left:auto;color:#c8102e;font-weight:800}
 #flyer{position:fixed;left:0;top:16vh;z-index:20;width:clamp(230px,32vw,440px);pointer-events:none;animation:fly 22s linear infinite;will-change:transform}
 #flyer svg{display:block;width:100%;height:auto;pointer-events:auto;cursor:pointer;animation:bob 1.8s ease-in-out infinite;will-change:transform}
 @keyframes fly{0%{transform:translateX(-105%)}62%{transform:translateX(100vw)}100%{transform:translateX(100vw)}}
@@ -536,7 +540,7 @@ nav .links{order:3;width:100%}
   <div class="flash"></div>
 </div>
 
-<nav><b>Yangi yil <i>2026</i></b><button class="vinyl" id="vinyl" type="button" aria-label="Musiqani yoqish yoki o'chirish" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#2b140c"/><g class="disc"><circle cx="23" cy="23" r="19" fill="#111"/><circle cx="23" cy="23" r="15.5" fill="none" stroke="#333" stroke-width=".8"/><circle cx="23" cy="23" r="12.5" fill="none" stroke="#333" stroke-width=".8"/><path d="M12 15a14 14 0 0 1 8-6" stroke="#666" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="23" cy="23" r="7" fill="#c8102e"/><path d="M23 18.5l1.3 2.8 3 .3-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.3z" fill="#ffd166"/><circle cx="23" cy="23" r="1.2" fill="#111"/></g><g class="arm2"><path d="M40 6L30 22" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="6" r="3" fill="#ffd166"/><rect x="27.5" y="20.5" width="5" height="4" rx="1" fill="#ffd166" transform="rotate(-30 30 22.5)"/></g></svg></button><a class="btn navbtn" href="#rsvp">Kelaman!</a><div class="links"><a href="#taklif">Taklifnoma</a><a href="#dastur">Dastur</a><a href="#nominatsiya">Nominatsiyalar</a><a href="#xarita">Manzil</a><a href="#tilak">Tilaklar</a><a href="#archa">Archa</a><a href="#rsvp">Ishtirok</a></div></nav>
+<nav><b>Yangi yil <i>2026</i></b><button class="vinyl" id="vinyl" type="button" aria-label="Musiqani yoqish yoki o'chirish" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#2b140c"/><g class="disc"><circle cx="23" cy="23" r="19" fill="#111"/><circle cx="23" cy="23" r="15.5" fill="none" stroke="#333" stroke-width=".8"/><circle cx="23" cy="23" r="12.5" fill="none" stroke="#333" stroke-width=".8"/><path d="M12 15a14 14 0 0 1 8-6" stroke="#666" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="23" cy="23" r="7" fill="#c8102e"/><path d="M23 18.5l1.3 2.8 3 .3-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.3z" fill="#ffd166"/><circle cx="23" cy="23" r="1.2" fill="#111"/></g><g class="arm2"><path d="M40 6L30 22" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="6" r="3" fill="#ffd166"/><rect x="27.5" y="20.5" width="5" height="4" rx="1" fill="#ffd166" transform="rotate(-30 30 22.5)"/></g></svg></button><a class="btn navbtn" href="#rsvp">Kelaman!</a><div class="links"><a href="#taklif">Taklifnoma</a><a href="#dastur">Dastur</a><a href="#nominatsiya">Nominatsiyalar</a><a href="#xarita" id="navMap" hidden>Manzil</a><a href="#tilak">Tilaklar</a><a href="#archa">Archa</a><a href="#rsvp">Ishtirok</a></div></nav>
 
 <header class="hero" id="top">
   <svg class="scene" id="scene" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
@@ -545,7 +549,6 @@ nav .links{order:3;width:100%}
     <p class="sub" data-t="kichikSarlavha"></p>
     <p class="when" data-t="sanaMatni"></p>
     <p class="addr" data-t="manzil"></p>
-    <div class="cta"><a class="btn" href="#rsvp" data-t="tugmaIshtirok"></a><a class="btn ghost" href="#xarita" data-t="xarita.tugmaKorish"></a></div>
   </div></div>
   <div class="thint" data-t="archaYozuvi"></div>
   <div class="ground" id="ground" aria-hidden="true"></div>
@@ -611,18 +614,6 @@ nav .links{order:3;width:100%}
   </div>
 </section>
 
-<section class="band xarita" id="xarita">
-  <div class="wrap mapgrid">
-    <div class="place2">
-      <h2 data-t="xarita.sarlavha"></h2>
-      <div class="big" data-t="xarita.nomi"></div>
-      <p data-t="xarita.manzil"></p>
-      <p data-t="sanaMatni"></p>
-      <div class="cta"><a class="btn" id="mapOpen" target="_blank" rel="noopener" data-t="xarita.tugmaOchish"></a><a class="btn ghost" id="mapRoute" target="_blank" rel="noopener" data-t="xarita.tugmaYol"></a></div>
-    </div>
-    <div class="map"><iframe id="mapFrame" title="Xarita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-  </div>
-</section>
 
 <section class="band archa" id="archa">
   <div class="wrap">
@@ -654,13 +645,26 @@ nav .links{order:3;width:100%}
         <div class="cta"><button class="btn" type="submit" data-t="ishtirok.tugma"></button></div>
         <div class="ok" id="ok" role="status"></div>
         <div class="stamp" id="stamp" aria-hidden="true"></div>
+        <div class="tk-foot" id="foot"></div>
       </div>
       <div class="tk-stub" aria-hidden="true"><b id="stubText"></b><i></i></div>
     </form>
   </div>
 </section>
 
-<footer><div class="wrap" id="foot"></div></footer>
+<section class="band xarita" id="xarita" hidden>
+  <div class="wrap mapgrid">
+    <div class="place2">
+      <h2 data-t="xarita.sarlavha"></h2>
+      <div class="big" data-t="xarita.nomi"></div>
+      <p data-t="xarita.manzil"></p>
+      <p data-t="sanaMatni"></p>
+      <div class="cta"><a class="btn" id="mapOpen" target="_blank" rel="noopener" data-t="xarita.tugmaOchish"></a><a class="btn ghost" id="mapRoute" target="_blank" rel="noopener" data-t="xarita.tugmaYol"></a></div>
+    </div>
+    <div class="map"><iframe id="mapFrame" title="Xarita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+
 
 <div id="flyer" aria-hidden="true"><div class="say" id="say" data-t="qorboboGapi"></div><svg id="sleigh" viewBox="0 0 490 125"></svg></div>
 
@@ -960,10 +964,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing
 /* ---------- Manzil va xarita (Yandex) ---------- */
 {const X=M.xarita||{},lon=Number(X.lon),lat=Number(X.lat),oid=String(X.oid||'').replace(/\D/g,'');
  if(lon&&lat){const ll=lon+'%2C'+lat;
-  $('#mapFrame').src='https://yandex.uz/map-widget/v1/?ll='+ll+'&z=16'+(oid?'&mode=search&oid='+oid+'&ol=biz':'&pt='+ll+',pm2rdm');
+  $('#mapFrame').dataset.src='https://yandex.uz/map-widget/v1/?ll='+ll+'&z=16'+(oid?'&mode=search&oid='+oid+'&ol=biz':'&pt='+ll+',pm2rdm');
   $('#mapOpen').href=X.havola||('https://yandex.uz/maps/?ll='+ll+'&z=16&pt='+ll);
   $('#mapRoute').href='https://yandex.uz/maps/?rtext=~'+lat+'%2C'+lon+'&rtt=auto'}
- else $('#xarita').hidden=true}
+ else $('#xarita').dataset.off='1'}
+/* Manzil faqat «Albatta» yoki «Ehtimol» javobidan keyin ochiladi */
+const showMap=(on,go)=>{const x=$('#xarita');if(x.dataset.off)on=false;x.hidden=!on;$('#navMap').hidden=!on;
+ const f=$('#mapFrame');if(on&&f.dataset.src&&!f.src)f.src=f.dataset.src;
+ if(on&&go)setTimeout(()=>x.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),1400)};
 const door=$('#door');let entered=false;
 /* ---------- Kirish: sahna oldidagi sovg'alar ---------- */
 const giftSvg=(c,x,y,w,h)=>'<g transform="translate('+x+' '+y+')"><rect x="0" y="'+h*.22+'" width="'+w+'" height="'+h*.78+'" rx="4" fill="'+c[0]+'"/><rect x="-4" y="'+h*.08+'" width="'+(w+8)+'" height="'+h*.18+'" rx="3" fill="'+c[0]+'"/><rect x="-4" y="'+h*.08+'" width="'+(w+8)+'" height="'+h*.18+'" rx="3" fill="#000" opacity=".14"/><rect x="'+(w/2-w*.07)+'" y="'+h*.08+'" width="'+w*.14+'" height="'+h*.92+'" fill="'+c[1]+'"/><path d="M'+w/2+' '+h*.08+'c-'+w*.18+'-'+h*.24+'-'+w*.4+'-'+h*.1+'-'+w*.2+' 0M'+w/2+' '+h*.08+'c'+w*.18+'-'+h*.24+' '+w*.4+'-'+h*.1+' '+w*.2+' 0" stroke="'+c[1]+'" stroke-width="'+Math.max(3,w*.06)+'" fill="none"/><path d="M0 '+(h*.22+2)+'h'+w+'" stroke="#fff" stroke-width="3" opacity=".25"/></g>';
@@ -1044,12 +1052,14 @@ $('#wishForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#wNam
 const RK='ny2027-rsvp';
 $('#stubText').textContent=[M.sanaMatni,get('xarita.nomi')].filter(Boolean).join(' · ');
 let dev='';try{dev=localStorage.getItem('ny2027-qurilma')||'';if(!dev){dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('ny2027-qurilma',dev)}}catch(e){}
-try{const r=JSON.parse(localStorage.getItem(RK));if(r){const g=document.querySelector('input[name=go][value="'+r.go+'"]');if(g)g.checked=true}}catch(e){}
+try{const r=JSON.parse(localStorage.getItem(RK));if(r){const g=document.querySelector('input[name=go][value="'+r.go+'"]');if(g)g.checked=true;showMap(r.go==='ha'||r.go==='balki',false)}}catch(e){}
 $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={go:document.querySelector('input[name=go]:checked').value};
  try{localStorage.setItem(RK,JSON.stringify(r))}catch(err){}
  const btn=e.submitter||$('#rsvpForm button');btn.disabled=true;
  const show=()=>{const ok=$('#ok');
-  ok.textContent=get('ishtirok.tabrik')||'';ok.classList.add('show');
+  const extra=list(get('ishtirok.javoblar.'+r.go));const add=extra.length?extra[Math.floor(Math.random()*extra.length)]:'';
+  ok.innerHTML='<b>'+esc(get('ishtirok.tabrik')||'')+'</b>'+(add?'<span>'+esc(add)+'</span>':'');ok.classList.add('show');
+  showMap(r.go==='ha'||r.go==='balki',true);
   const st=$('#stamp');st.textContent=get('ishtirok.muhr.'+r.go)||'';st.classList.remove('on');void st.offsetWidth;st.classList.add('on');
   if(r.go==='ha')salute()};
  fetch(API+'javob',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({javob:r.go,qurilma:dev})})
